@@ -1,0 +1,13 @@
+version = 1
+
+[[annotations]]
+path = [
+    "Cargo.toml",
+    "NOTICES/THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/*.md",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Tariq Hattab"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

@@ -1,0 +1,960 @@
+{
+  "pywt_version": "1.8.0",
+  "discrete": [
+    {
+      "name": "bior1.1",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 1,
+      "filter_length": 2
+    },
+    {
+      "name": "bior1.3",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 1,
+      "filter_length": 6
+    },
+    {
+      "name": "bior1.5",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 1,
+      "filter_length": 10
+    },
+    {
+      "name": "bior2.2",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 6
+    },
+    {
+      "name": "bior2.4",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 10
+    },
+    {
+      "name": "bior2.6",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 14
+    },
+    {
+      "name": "bior2.8",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 18
+    },
+    {
+      "name": "bior3.1",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 4
+    },
+    {
+      "name": "bior3.3",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 8
+    },
+    {
+      "name": "bior3.5",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 12
+    },
+    {
+      "name": "bior3.7",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 16
+    },
+    {
+      "name": "bior3.9",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 20
+    },
+    {
+      "name": "bior4.4",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 4,
+      "filter_length": 10
+    },
+    {
+      "name": "bior5.5",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 5,
+      "filter_length": 12
+    },
+    {
+      "name": "bior6.8",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 6,
+      "filter_length": 18
+    },
+    {
+      "name": "coif1",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 6
+    },
+    {
+      "name": "coif2",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 4,
+      "filter_length": 12
+    },
+    {
+      "name": "coif3",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 6,
+      "filter_length": 18
+    },
+    {
+      "name": "coif4",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 8,
+      "filter_length": 24
+    },
+    {
+      "name": "coif5",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 10,
+      "filter_length": 30
+    },
+    {
+      "name": "coif6",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 12,
+      "filter_length": 36
+    },
+    {
+      "name": "coif7",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 14,
+      "filter_length": 42
+    },
+    {
+      "name": "coif8",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 16,
+      "filter_length": 48
+    },
+    {
+      "name": "coif9",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 18,
+      "filter_length": 54
+    },
+    {
+      "name": "coif10",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 20,
+      "filter_length": 60
+    },
+    {
+      "name": "coif11",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 22,
+      "filter_length": 66
+    },
+    {
+      "name": "coif12",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 24,
+      "filter_length": 72
+    },
+    {
+      "name": "coif13",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 26,
+      "filter_length": 78
+    },
+    {
+      "name": "coif14",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 28,
+      "filter_length": 84
+    },
+    {
+      "name": "coif15",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 30,
+      "filter_length": 90
+    },
+    {
+      "name": "coif16",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 32,
+      "filter_length": 96
+    },
+    {
+      "name": "coif17",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 34,
+      "filter_length": 102
+    },
+    {
+      "name": "db1",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 1,
+      "filter_length": 2
+    },
+    {
+      "name": "db2",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 2,
+      "filter_length": 4
+    },
+    {
+      "name": "db3",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 3,
+      "filter_length": 6
+    },
+    {
+      "name": "db4",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 4,
+      "filter_length": 8
+    },
+    {
+      "name": "db5",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 5,
+      "filter_length": 10
+    },
+    {
+      "name": "db6",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 6,
+      "filter_length": 12
+    },
+    {
+      "name": "db7",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 7,
+      "filter_length": 14
+    },
+    {
+      "name": "db8",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 8,
+      "filter_length": 16
+    },
+    {
+      "name": "db9",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 9,
+      "filter_length": 18
+    },
+    {
+      "name": "db10",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 10,
+      "filter_length": 20
+    },
+    {
+      "name": "db11",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 11,
+      "filter_length": 22
+    },
+    {
+      "name": "db12",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 12,
+      "filter_length": 24
+    },
+    {
+      "name": "db13",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 13,
+      "filter_length": 26
+    },
+    {
+      "name": "db14",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 14,
+      "filter_length": 28
+    },
+    {
+      "name": "db15",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 15,
+      "filter_length": 30
+    },
+    {
+      "name": "db16",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 16,
+      "filter_length": 32
+    },
+    {
+      "name": "db17",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 17,
+      "filter_length": 34
+    },
+    {
+      "name": "db18",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 18,
+      "filter_length": 36
+    },
+    {
+      "name": "db19",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 19,
+      "filter_length": 38
+    },
+    {
+      "name": "db20",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 20,
+      "filter_length": 40
+    },
+    {
+      "name": "db21",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 21,
+      "filter_length": 42
+    },
+    {
+      "name": "db22",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 22,
+      "filter_length": 44
+    },
+    {
+      "name": "db23",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 23,
+      "filter_length": 46
+    },
+    {
+      "name": "db24",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 24,
+      "filter_length": 48
+    },
+    {
+      "name": "db25",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 25,
+      "filter_length": 50
+    },
+    {
+      "name": "db26",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 26,
+      "filter_length": 52
+    },
+    {
+      "name": "db27",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 27,
+      "filter_length": 54
+    },
+    {
+      "name": "db28",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 28,
+      "filter_length": 56
+    },
+    {
+      "name": "db29",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 29,
+      "filter_length": 58
+    },
+    {
+      "name": "db30",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 30,
+      "filter_length": 60
+    },
+    {
+      "name": "db31",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 31,
+      "filter_length": 62
+    },
+    {
+      "name": "db32",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 32,
+      "filter_length": 64
+    },
+    {
+      "name": "db33",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 33,
+      "filter_length": 66
+    },
+    {
+      "name": "db34",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 34,
+      "filter_length": 68
+    },
+    {
+      "name": "db35",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 35,
+      "filter_length": 70
+    },
+    {
+      "name": "db36",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 36,
+      "filter_length": 72
+    },
+    {
+      "name": "db37",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 37,
+      "filter_length": 74
+    },
+    {
+      "name": "db38",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 38,
+      "filter_length": 76
+    },
+    {
+      "name": "dmey",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": null,
+      "filter_length": 62
+    },
+    {
+      "name": "haar",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "asymmetric",
+      "vanishing_moments": 1,
+      "filter_length": 2
+    },
+    {
+      "name": "rbio1.1",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 1,
+      "filter_length": 2
+    },
+    {
+      "name": "rbio1.3",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 1,
+      "filter_length": 6
+    },
+    {
+      "name": "rbio1.5",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 1,
+      "filter_length": 10
+    },
+    {
+      "name": "rbio2.2",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 6
+    },
+    {
+      "name": "rbio2.4",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 10
+    },
+    {
+      "name": "rbio2.6",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 14
+    },
+    {
+      "name": "rbio2.8",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 18
+    },
+    {
+      "name": "rbio3.1",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 4
+    },
+    {
+      "name": "rbio3.3",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 8
+    },
+    {
+      "name": "rbio3.5",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 12
+    },
+    {
+      "name": "rbio3.7",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 16
+    },
+    {
+      "name": "rbio3.9",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 20
+    },
+    {
+      "name": "rbio4.4",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 4,
+      "filter_length": 10
+    },
+    {
+      "name": "rbio5.5",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 5,
+      "filter_length": 12
+    },
+    {
+      "name": "rbio6.8",
+      "orthogonal": false,
+      "biorthogonal": true,
+      "symmetry": "symmetric",
+      "vanishing_moments": 6,
+      "filter_length": 18
+    },
+    {
+      "name": "sym2",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 2,
+      "filter_length": 4
+    },
+    {
+      "name": "sym3",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 3,
+      "filter_length": 6
+    },
+    {
+      "name": "sym4",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 4,
+      "filter_length": 8
+    },
+    {
+      "name": "sym5",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 5,
+      "filter_length": 10
+    },
+    {
+      "name": "sym6",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 6,
+      "filter_length": 12
+    },
+    {
+      "name": "sym7",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 7,
+      "filter_length": 14
+    },
+    {
+      "name": "sym8",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 8,
+      "filter_length": 16
+    },
+    {
+      "name": "sym9",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 9,
+      "filter_length": 18
+    },
+    {
+      "name": "sym10",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 10,
+      "filter_length": 20
+    },
+    {
+      "name": "sym11",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 11,
+      "filter_length": 22
+    },
+    {
+      "name": "sym12",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 12,
+      "filter_length": 24
+    },
+    {
+      "name": "sym13",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 13,
+      "filter_length": 26
+    },
+    {
+      "name": "sym14",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 14,
+      "filter_length": 28
+    },
+    {
+      "name": "sym15",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 15,
+      "filter_length": 30
+    },
+    {
+      "name": "sym16",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 16,
+      "filter_length": 32
+    },
+    {
+      "name": "sym17",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 17,
+      "filter_length": 34
+    },
+    {
+      "name": "sym18",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 18,
+      "filter_length": 36
+    },
+    {
+      "name": "sym19",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 19,
+      "filter_length": 38
+    },
+    {
+      "name": "sym20",
+      "orthogonal": true,
+      "biorthogonal": true,
+      "symmetry": "near symmetric",
+      "vanishing_moments": 20,
+      "filter_length": 40
+    }
+  ],
+  "continuous": [
+    {
+      "name": "cgau1",
+      "complex": true,
+      "symmetry": "anti-symmetric"
+    },
+    {
+      "name": "cgau2",
+      "complex": true,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "cgau3",
+      "complex": true,
+      "symmetry": "anti-symmetric"
+    },
+    {
+      "name": "cgau4",
+      "complex": true,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "cgau5",
+      "complex": true,
+      "symmetry": "anti-symmetric"
+    },
+    {
+      "name": "cgau6",
+      "complex": true,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "cgau7",
+      "complex": true,
+      "symmetry": "anti-symmetric"
+    },
+    {
+      "name": "cgau8",
+      "complex": true,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "cmor",
+      "complex": true,
+      "symmetry": "asymmetric"
+    },
+    {
+      "name": "fbsp",
+      "complex": true,
+      "symmetry": "asymmetric"
+    },
+    {
+      "name": "gaus1",
+      "complex": false,
+      "symmetry": "anti-symmetric"
+    },
+    {
+      "name": "gaus2",
+      "complex": false,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "gaus3",
+      "complex": false,
+      "symmetry": "anti-symmetric"
+    },
+    {
+      "name": "gaus4",
+      "complex": false,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "gaus5",
+      "complex": false,
+      "symmetry": "anti-symmetric"
+    },
+    {
+      "name": "gaus6",
+      "complex": false,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "gaus7",
+      "complex": false,
+      "symmetry": "anti-symmetric"
+    },
+    {
+      "name": "gaus8",
+      "complex": false,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "mexh",
+      "complex": false,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "morl",
+      "complex": false,
+      "symmetry": "symmetric"
+    },
+    {
+      "name": "shan",
+      "complex": true,
+      "symmetry": "asymmetric"
+    }
+  ]
+}

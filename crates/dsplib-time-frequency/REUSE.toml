@@ -1,0 +1,19 @@
+version = 1
+
+[[annotations]]
+path = [
+    "Cargo.toml",
+    "NOTICES/THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/*.md",
+    "tests/data/dwt_mode_reference_pywt.json",
+    "tests/data/dwt_nd_reference_pywt.json",
+    "tests/data/dwt_wavelet_reference_pywt.json",
+    "tests/data/gabor_cwt_reference_numpy.json",
+    "tests/data/stft_boundary_reference_scipy.json",
+    "tests/data/swt_packet_reference_pywt.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Tariq Hattab"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

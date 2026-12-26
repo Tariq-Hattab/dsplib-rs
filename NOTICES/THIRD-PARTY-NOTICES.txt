@@ -1,0 +1,524 @@
+dsplib third-party notices
+=============================
+
+Parts of these crates are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+Entries 1 to 17 and 24 cover ported and reproduced code. Entries 18 and 25 cover
+test data. Entries 19 to 23 cover libraries that optional features build or link.
+The default build of dsplib-graph-cluster also includes code that follows
+entries 20 and 23.
+
+1. EEGLAB runica
+----------------
+
+Files, ported: crates/dsplib-decomposition/src/ica/infomax.rs (Infomax and extended
+Infomax)
+Source: https://github.com/sccn/eeglab/blob/develop/functions/sigprocfunc/runica.m
+License: BSD-2-Clause
+Changes: Ported to Rust and modified. Training also restarts after a weight
+change that is not finite. The cosine of the angle between two weight changes is
+limited to the range -1 to 1.
+Notices: NOTICES/LICENSE-EEGLAB.txt
+
+2. python-picard 0.8.2
+----------------------
+
+Files, ported: crates/dsplib-decomposition/src/ica/picard.rs (Picard and Picard-O),
+crates/dsplib-decomposition/src/ica/whitening.rs (their PCA whitening)
+Source: https://github.com/pierreablin/picard
+License: BSD-3-Clause
+Changes: Ported to Rust.
+Notices: NOTICES/LICENSE-python-picard.txt
+
+3. FOOOF 1.1.1
+--------------
+
+Files, ported: crates/dsplib-spectrum/src/fooof.rs and the files in
+crates/dsplib-spectrum/src/fooof/ (spectral parameterization, the group fit and
+the analysis and data utilities)
+Source: https://github.com/fooof-tools/fooof
+License: Apache-2.0
+Changes: Ported to Rust and modified.
+Notices: NOTICES/LICENSE-FOOOF.txt, LICENSES/Apache-2.0.txt
+
+4. PyWavelets 1.9.0
+-------------------
+
+Files, ported: crates/dsplib-wavelets/src/discrete/biorthogonal.rs,
+crates/dsplib-wavelets/src/discrete/coiflet.rs,
+crates/dsplib-wavelets/src/discrete/daubechies.rs,
+crates/dsplib-wavelets/src/discrete/meyer.rs,
+crates/dsplib-wavelets/src/discrete/symlet.rs and
+crates/dsplib-wavelets/src/continuous/gaussian_derivative.rs
+Files, reproduced: crates/dsplib-wavelets/src/discrete/dwt_wavelet.rs (`Wavelet` and
+`dwt_max_level`), crates/dsplib-wavelets/src/continuous/shannon.rs and
+crates/dsplib-wavelets/src/continuous/b_spline.rs (the Shannon and frequency
+B-spline definitions), crates/dsplib-wavelets/src/continuous/sampled.rs and
+crates/dsplib-wavelets/src/continuous/gaussian_derivative.rs (the wavelets of
+`cwt`), crates/dsplib-time-frequency/src/dwt/extension.rs (the extension modes),
+crates/dsplib-time-frequency/src/dwt/single_level.rs (`dwt`, `idwt`),
+crates/dsplib-time-frequency/src/dwt/wavedec.rs (`wavedec`, `waverec`),
+crates/dsplib-time-frequency/src/dwt/denoise.rs (`threshold`),
+crates/dsplib-time-frequency/src/dwt/nd.rs (`dwt_coeff_len` and the axis order),
+crates/dsplib-time-frequency/src/dwt/multidim.rs (`dwtn`, `idwtn`, `dwt2`,
+`idwt2`), crates/dsplib-time-frequency/src/dwt/multilevel.rs (`wavedec2`,
+`wavedecn`, their inverses, the coefficient packing helpers and `fswavedecn`),
+crates/dsplib-time-frequency/src/dwt/stationary.rs (`swt`, `iswt`, `mra`,
+`imra`), crates/dsplib-time-frequency/src/dwt/stationary_nd.rs (`swtn`, `iswtn`,
+`swt2`, `iswt2`), crates/dsplib-time-frequency/src/dwt/mra_nd.rs (`mran`,
+`imran`, `mra2`, `imra2`), crates/dsplib-time-frequency/src/dwt/packets.rs
+(`WaveletPacket`), crates/dsplib-time-frequency/src/dwt/packets_nd.rs
+(`WaveletPacket2D`, `WaveletPacketND`),
+crates/dsplib-time-frequency/src/cwt/integrated_cwt.rs (`cwt`),
+crates/dsplib-wavelets/src/catalog.rs (the names and properties of the wavelets)
+Source: https://github.com/PyWavelets/pywt
+License: MIT
+Changes: The files in crates/dsplib-wavelets/src/discrete/ hold filters that
+crates/dsplib-wavelets/scripts/make_dwt_filters.py copied.
+They are the decomposition low-pass filters of the Daubechies, symlet and
+coiflet wavelets, and all four filters of the biorthogonal, reverse biorthogonal
+and discrete Meyer wavelets. The Gaussian coefficients follow Holger Nahrstaedt's
+code in pywt/_extensions/c/cwt.template.c. The other routines reproduce
+PyWavelets' results.
+Notices: NOTICES/LICENSE-PyWavelets.txt
+
+5. MNE-Python 1.11
+------------------
+
+Files: crates/dsplib-multirate/src/resample/settings.rs,
+crates/dsplib-multirate/src/resample/rates.rs,
+crates/dsplib-multirate/src/resample/whole.rs,
+crates/dsplib-multirate/src/resample/stream.rs,
+crates/dsplib-multirate/src/resample/fft/segment.rs and
+crates/dsplib-multirate/src/resample/polyphase/plan.rs (`mne.filter.resample`,
+FFT and polyphase), crates/dsplib-filter/src/primitives/apply/fir/recipe.rs (the
+band edges, transition widths and filter lengths of `mne.filter.create_filter`),
+crates/dsplib-filter/src/primitives/design/fir/multiband.rs (`_firwin_design`),
+crates/dsplib-filter/src/primitives/design/fir/cosine_squared.rs
+(`design_mne_c_filter`), crates/dsplib-filter/src/primitives/apply/fir/stream.rs
+(`_overlap_add_filter`), crates/dsplib-filter/src/primitives/apply/fir/phase.rs
+(the `phase` options),
+crates/dsplib-filter/src/primitives/transients/ringing_length.rs and
+crates/dsplib-filter/src/report.rs (`estimate_ringing_samples`),
+crates/dsplib-filter/src/primitives/transients/padding.rs (`reflect_limited`
+padding), crates/dsplib-stats/src/regression.rs (`EOGRegression`),
+crates/dsplib-spectrum/src/multitaper/spectrum.rs (`psd_array_multitaper`),
+crates/dsplib-spectrum/src/welch.rs (`psd_array_welch`),
+crates/dsplib-spectrum/src/csd/matrix.rs (`csd_array_fourier`,
+`csd_array_multitaper`, `csd_array_morlet`),
+crates/dsplib-wavelets/src/continuous/morlet.rs (`morlet`),
+crates/dsplib-time-frequency/src/cwt/epoch_transform.rs (`tfr_array_morlet`,
+`tfr_array_multitaper`, `tfr_array_stockwell`),
+crates/dsplib-decomposition/src/ica/infomax.rs (the settings of `infomax`)
+Source: https://github.com/mne-tools/mne-python
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match MNE-Python's results.
+Notices: NOTICES/LICENSE-MNE-Python.txt
+
+6. SciPy 1.17.1
+---------------
+
+Files, ported: crates/dsplib-filter/src/primitives/design/order.rs (`fminbound`),
+crates/dsplib-stats/src/least_squares/fit.rs,
+crates/dsplib-stats/src/least_squares/options.rs,
+crates/dsplib-stats/src/least_squares/loss.rs,
+crates/dsplib-stats/src/least_squares/scale.rs,
+crates/dsplib-stats/src/least_squares/jacobian.rs,
+crates/dsplib-stats/src/least_squares/dense.rs,
+crates/dsplib-stats/src/least_squares/bounds.rs,
+crates/dsplib-stats/src/least_squares/trust_region.rs and
+crates/dsplib-stats/src/least_squares/trf.rs (`least_squares` with `trf`, from
+`scipy/optimize/_lsq/trf.py` and `common.py`),
+crates/dsplib-stats/src/least_squares/dogbox.rs
+(`scipy/optimize/_lsq/dogbox.py`), crates/dsplib-stats/src/least_squares/lsmr.rs
+(`scipy/sparse/linalg/_isolve/lsmr.py`),
+crates/dsplib-stats/src/least_squares/lm/qr.rs and
+crates/dsplib-stats/src/least_squares/lm/iteration.rs (`lmder` in
+`scipy/optimize/__minpack.c`, SciPy's C translation of MINPACK, and
+`call_minpack` in `_lsq/least_squares.py`),
+crates/dsplib-filter/src/primitives/apply/iir/gustafsson.rs (`_filtfilt_gust`),
+crates/dsplib-filter/src/primitives/apply/lfilter.rs (`lfilter`),
+crates/dsplib-filter/src/primitives/apply/sosfilt.rs (`sosfilt`),
+crates/dsplib-filter/src/primitives/apply/filtfilt.rs (`filtfilt`),
+crates/dsplib-filter/src/primitives/transients/initial_conditions.rs
+(`lfiltic`), crates/dsplib-filter/src/butterworth.rs (`buttap`),
+crates/dsplib-filter/src/chebyshev.rs (`cheb1ap`, `cheb2ap`),
+crates/dsplib-filter/src/elliptic.rs (`ellipap`),
+crates/dsplib-filter/src/gammatone.rs (`gammatone`),
+crates/dsplib-tapers/src/window.rs, crates/dsplib-tapers/src/shapes.rs,
+crates/dsplib-tapers/src/gaussian.rs, crates/dsplib-tapers/src/kaiser.rs,
+crates/dsplib-tapers/src/cosine_sums.rs,
+crates/dsplib-tapers/src/sidelobe_level.rs and `slepian` in
+crates/dsplib-tapers/src/dpss/norm.rs (the window shapes of
+`scipy.signal.windows`),
+crates/dsplib-filter/scripts/make_reference_minimum_phase.py (the Hilbert method
+of `minimum_phase`)
+Files, reproduced: crates/dsplib-multirate/src/resample/polyphase/plan.rs,
+crates/dsplib-multirate/src/resample/polyphase/rational.rs and
+crates/dsplib-multirate/src/upfirdn.rs (`upfirdn`, `resample_poly`),
+crates/dsplib-multirate/src/resample/fft/periodic.rs (`resample`),
+crates/dsplib-multirate/src/decimate.rs (`decimate`),
+crates/dsplib-filter/src/primitives/design/fir/window.rs (`firwin`, `kaiserord`,
+`kaiser_atten`),
+crates/dsplib-filter/src/primitives/design/fir/frequency_sampling.rs
+(`firwin2`), crates/dsplib-filter/src/primitives/design/fir/least_squares.rs
+(`firls`), crates/dsplib-filter/src/primitives/apply/fir/phase.rs
+(`minimum_phase`), crates/dsplib-filter/src/primitives/apply/fir/stream.rs
+(`next_fast_len`), crates/dsplib-filter/src/savitzky_golay.rs (`savgol_filter`,
+`savgol_coeffs`), crates/dsplib-filter/src/median.rs (`order_filter`,
+`ndimage.median_filter` and the zero padding of `medfilt`),
+crates/dsplib-filter/src/wiener.rs (`wiener`),
+crates/dsplib-filter/src/primitives/transients/initial_conditions.rs
+(`lfilter_zi`, `sosfilt_zi`), crates/dsplib-filter/src/notch.rs (`iirnotch`),
+crates/dsplib-filter/src/peak.rs (`iirpeak`), crates/dsplib-filter/src/comb.rs
+(`iircomb`), crates/dsplib-filter/src/bessel.rs (`besselap`, `bessel`),
+crates/dsplib-filter/src/primitives/design/iir/iirfilter.rs (`iirfilter`),
+crates/dsplib-filter/src/butterworth.rs (`butter`),
+crates/dsplib-filter/src/chebyshev.rs (`cheby1`, `cheby2`),
+crates/dsplib-filter/src/elliptic.rs (`ellip`),
+crates/dsplib-filter/src/primitives/design/order.rs (`buttord`, `cheb1ord`,
+`cheb2ord`, `ellipord`),
+crates/dsplib-filter/src/primitives/design/iir/iir_design.rs (`iirdesign`),
+crates/dsplib-filter/src/primitives/design/representation/polynomial.rs
+(`tf2zpk`, `zpk2tf`, `sos2tf`, `sos2zpk`),
+crates/dsplib-filter/src/primitives/design/response.rs (`freqz`, `sosfreqz`,
+`freqz_zpk`, `freqs`, `freqs_zpk`, `group_delay`),
+crates/dsplib-filter/src/primitives/design/representation/sos.rs (`zpk2sos`,
+`tf2sos`), crates/dsplib-filter/src/primitives/design/iir/transform.rs
+(`lp2lp_zpk`, `lp2hp_zpk`, `lp2bp_zpk`, `lp2bs_zpk`, `bilinear_zpk`, `lp2lp`,
+`lp2hp`, `lp2bp`, `lp2bs`, `bilinear`),
+crates/dsplib-filter/src/detrend/mean_and_line.rs (`detrend`),
+crates/dsplib-spectrum/src/welch.rs (`welch`, `periodogram`),
+crates/dsplib-spectrum/src/csd/pair.rs (`csd`, `coherence`),
+crates/dsplib-spectrum/src/lombscargle.rs (`lombscargle`),
+crates/dsplib-spectrum/src/peaks.rs (`find_peaks`, `peak_prominences`,
+`peak_widths`), crates/dsplib-time-frequency/src/stft/spectrogram.rs
+(`spectrogram`), crates/dsplib-time-frequency/src/stft/spectrum_options.rs (the
+settings of `spectrogram`, `csd` and `coherence`),
+crates/dsplib-time-frequency/src/stft/istft.rs (`istft`, `check_COLA`,
+`check_NOLA`), crates/dsplib-time-frequency/src/stft/plan.rs (`stft`),
+crates/dsplib-time-frequency/src/stft/short_time_fft.rs (`ShortTimeFFT`),
+crates/dsplib-time-frequency/src/hilbert.rs (`hilbert`),
+crates/dsplib-interpolate/src/lib.rs, crates/dsplib-interpolate/src/nearest.rs,
+crates/dsplib-interpolate/src/linear.rs and
+crates/dsplib-interpolate/src/spline.rs (`interp1d`, `make_interp_spline`),
+crates/dsplib-tapers/src/dpss/sequences.rs and
+crates/dsplib-tapers/src/dpss/norm.rs (`dpss`),
+crates/dsplib-utils/src/integrate.rs (`simpson`),
+crates/dsplib-stats/src/distributions/normal.rs (`ndtr`),
+crates/dsplib-stats/src/descriptive/spread.rs (`median_abs_deviation`, `iqr`),
+crates/dsplib-stats/src/covariance/estimation/robust/mcd.rs (`pinvh`),
+crates/dsplib-interpolate/src/pchip.rs (`PchipInterpolator`)
+Source: https://github.com/scipy/scipy
+License: BSD-3-Clause
+Changes: The Rust files in the first list are ports that keep SciPy's operation
+order. The Python script in that list adds rounding noise to a spectrum. In the
+second list, algorithms reproduced in Rust to match SciPy's results.
+Notices: NOTICES/LICENSE-SciPy.txt
+
+crates/dsplib-stats/src/least_squares/lm/qr.rs and
+crates/dsplib-stats/src/least_squares/lm/iteration.rs follow `scipy/optimize/__minpack.c`,
+SciPy's C translation of MINPACK by
+Jorge J. More, Burton S. Garbow and Kenneth E. Hillstrom.
+Port license: Minpack
+Notices: NOTICES/LICENSE-SciPy-MINPACK.txt
+
+crates/dsplib-stats/src/least_squares/lsmr.rs follows
+`scipy/sparse/linalg/_isolve/lsmr.py` and the rotation helper from
+`scipy/sparse/linalg/_isolve/lsqr.py`.
+Notices: NOTICES/LICENSE-SciPy-LSMR.txt
+
+crates/dsplib-filter/src/primitives/design/order.rs follows the bounded scalar
+minimizer behind `fminbound` in `scipy/optimize/_optimize.py`.
+Port license: LicenseRef-SciPy-optimize
+Notices: LICENSES/LicenseRef-SciPy-optimize.txt
+
+crates/dsplib-multirate/src/upfirdn.rs and
+crates/dsplib-multirate/src/resample/polyphase/plan.rs follow `upfirdn` in
+`scipy/signal/_upfirdn.py`. That file is adapted from the "upfirdn" Python library.
+Notices: NOTICES/LICENSE-SciPy-upfirdn.txt
+
+7. meegkit 0.2.0
+----------------
+
+Files, ported: crates/dsplib-stats/src/distributions/clean_distribution.rs
+(`fit_eeg_distribution` of `meegkit.utils.asr`),
+crates/dsplib-filter/src/primitives/transients/ringing_suppression.rs
+(`reduce_ringing`), crates/dsplib-filter/src/detrend/robust.rs (`detrend` and
+`regress`), crates/dsplib-filter/src/moving_average.rs (`smooth`),
+crates/dsplib-decomposition/src/dss.rs (`dss0`, `dss1` and `pca`)
+Source: https://github.com/nbara/python-meegkit
+License: BSD-3-Clause
+Changes: Ported to Rust to match meegkit's results. The centered moving average is
+based on `smooth`. It differs from `smooth` at the edges and for fractional widths.
+crates/dsplib-filter/src/primitives/design/iir/rational_fit.rs
+(`prony`, `steiglitz_mcbride`), which the ringing suppression calls, is not from
+meegkit. It is written from Parks and Burrus, "Digital Filter Design" (1987), and
+Steiglitz and McBride (1965).
+Notices: NOTICES/LICENSE-meegkit.txt
+
+8. realfft 3.5.0
+----------------
+
+Files, ported: crates/dsplib-spectrum/src/real_power.rs (the pass that turns a
+half-length complex transform into the bins of a real-input transform)
+Source: https://github.com/HEnquist/realfft
+License: MIT
+Changes: The even-length forward pass repeats realfft's operations in the same
+order, so the powers match its output bit for bit.
+Notices: NOTICES/LICENSE-realfft.txt
+
+9. NumPy 1.26.4
+---------------
+
+Files: crates/dsplib-filter/src/primitives/design/arithmetic.rs (complex and
+polynomial arithmetic), crates/dsplib-filter/src/elliptic.rs (the complex
+`arcsinh`), crates/dsplib-filter/src/primitives/transients/padding.rs,
+crates/dsplib-filter/src/primitives/apply/iir/plan.rs and
+crates/dsplib-filter/src/primitives/apply/fir/stream.rs (the `pad` modes),
+crates/dsplib-utils/src/polynomial.rs (`roots`), crates/dsplib-utils/src/sum.rs
+(`sum`), crates/dsplib-utils/src/random.rs (the legacy `RandomState` generator),
+crates/dsplib-stats/src/descriptive/quantile.rs (`median`, `quantile`),
+crates/dsplib-spectrum/src/peaks.rs (the order of `argsort`),
+crates/dsplib-stats/src/covariance/estimation/empirical/correlation.rs
+(`corrcoef`)
+Source: https://github.com/numpy/numpy
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust, in NumPy's operation order, to
+match its results.
+Notices: NOTICES/LICENSE-NumPy.txt
+
+The complex square root in crates/dsplib-filter/src/primitives/design/arithmetic.rs
+and the complex `arcsinh` in crates/dsplib-filter/src/elliptic.rs follow
+`numpy/core/src/npymath/npy_math_complex.c.src`. Most of that file is taken from the
+msun library in FreeBSD.
+Port license: BSD-2-Clause
+Notices: NOTICES/LICENSE-NumPy-msun.txt
+
+The Mersenne Twister in crates/dsplib-utils/src/random.rs follows
+`numpy/random/src/mt19937`.
+Notices: NOTICES/LICENSE-NumPy-MT19937.txt, LICENSES/BSD-3-Clause.txt
+
+10. scikit-learn 1.9.1
+----------------------
+
+Files, ported: crates/dsplib-stats/src/covariance/estimation/shrinkage/ledoit_wolf.rs
+(`ledoit_wolf`), crates/dsplib-stats/src/covariance/estimation/shrinkage/oas.rs
+(`oas`), crates/dsplib-stats/src/covariance/estimation/robust/mcd.rs
+(`fast_mcd`)
+Files, reproduced: crates/dsplib-decomposition/src/pca/solvers.rs (`PCA`, `IncrementalPCA`
+and `randomized_svd`), crates/dsplib-decomposition/src/ica/fastica.rs
+(`FastICA`), crates/dsplib-decomposition/src/nmf.rs (`NMF`),
+crates/dsplib-stats/src/covariance/estimation/sparse.rs
+(`graphical_lasso` of version 1.8.0)
+Source: https://github.com/scikit-learn/scikit-learn
+License: BSD-3-Clause
+Changes: The three covariance estimators are Rust ports. The other methods
+reproduce scikit-learn's results.
+Notices: NOTICES/LICENSE-scikit-learn.txt
+
+11. nitime 0.12.1
+-----------------
+
+Files: crates/dsplib-spectrum/src/multitaper/jackknife.rs (`adaptive_weights`
+and the jackknife variance of the log spectrum),
+crates/dsplib-tapers/src/dpss/interp.rs (`dpss_windows` with `interp_from` and
+`interp_kind`), crates/dsplib-spectrum/src/csd/matrix.rs and
+crates/dsplib-spectrum/src/multitaper/spectrum.rs (the adaptive weights of
+MNE-Python's `_psd_from_mt_adaptive`, which MNE-Python modified from nitime),
+crates/dsplib-spectrum/src/multitaper/thomson_f_test.rs (`detect_lines`)
+Source: https://github.com/nipy/nitime
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match nitime's results.
+Notices: NOTICES/LICENSE-nitime.txt
+
+12. YASA 0.6.5
+--------------
+
+Files: crates/dsplib-spectrum/src/band_power.rs (`bandpower_from_psd` and its
+default bands)
+Source: https://github.com/raphaelvallat/yasa
+License: BSD-3-Clause
+Changes: Algorithm reproduced in Rust to match YASA's results.
+Notices: NOTICES/LICENSE-YASA.txt
+
+13. scikit-image 0.26.0
+-----------------------
+
+Files: crates/dsplib-time-frequency/src/dwt/denoise.rs (the thresholds and the
+noise deviation of `denoise_wavelet` on one-dimensional input)
+Source: https://github.com/scikit-image/scikit-image
+License: BSD-3-Clause
+Changes: Algorithm reproduced in Rust to match scikit-image's results.
+Notices: NOTICES/LICENSE-scikit-image.txt
+
+14. spherecluster 0.1.7
+-----------------------
+
+Files: crates/dsplib-decomposition/src/vmf.rs (von Mises-Fisher mixture fit),
+crates/dsplib-decomposition/tests/data/vmf_mixture_reference_spherecluster.json
+(test reference)
+Source: https://github.com/clara-labs/spherecluster
+License: MIT
+Changes: Algorithm reproduced in Rust to match the soft and hard movMF
+fits of spherecluster. The test reference holds its fits.
+Notices: NOTICES/LICENSE-spherecluster.txt
+
+15. FieldTrip 20251218
+----------------------
+
+Files, ported: crates/dsplib-filter/src/primitives/design/fir/windowed_sinc.rs (the
+`firws` filter type with `firws`, `firwsord` and `fir_df`, and the order of the
+`fir` filter type), crates/dsplib-filter/src/brickwall.rs (the `brickwall`
+filter type), crates/dsplib-filter/src/primitives/apply/fir/stream.rs (the
+padding of `fir_filterdcpadded`),
+crates/dsplib-filter/src/primitives/apply/fir/passes.rs and
+crates/dsplib-filter/src/primitives/apply/iir/plan.rs (the filter directions of
+`filter_with_correction`)
+Source: https://github.com/fieldtrip/fieldtrip/tree/20251218/preproc
+License: GPL-3.0-or-later for the ft_preproc files, fir_df.m and
+filter_with_correction.m. GPL-2.0-or-later for firws.m, firwsord.m and
+fir_filterdcpadded.m. Used here under GPL-3.0-or-later.
+Changes: Rules, formulas and defaults reproduced in Rust to match FieldTrip's
+results.
+Notices: NOTICES/LICENSE-FieldTrip.txt, LICENSES/GPL-3.0-or-later.txt
+
+16. clean_rawdata
+-----------------
+
+Files, ported: crates/dsplib-stats/src/distributions/clean_distribution.rs
+(`fit_eeg_distribution`)
+Source: https://github.com/sccn/clean_rawdata/blob/master/private/fit_eeg_distribution.m
+License: GPL-3.0-or-later under the GPL-2.0-or-later grant
+Changes: Ported to Rust from the Python version in meegkit 0.2.0 (entry 7), which
+follows this MATLAB function.
+Notices: NOTICES/LICENSE-clean_rawdata.txt, LICENSES/GPL-3.0-or-later.txt
+
+17. NoiseTools
+--------------
+
+Files: crates/dsplib-decomposition/src/dss.rs (`nt_dss0`, `nt_dss1` and
+`nt_pcarot`), crates/dsplib-filter/src/detrend/robust.rs (`nt_detrend` and
+`nt_regw`),
+crates/dsplib-filter/src/primitives/transients/ringing_suppression.rs
+(`nt_deboing`)
+Source: https://github.com/adc2/NoiseTools
+License: None is stated in NoiseTools. Alain de Cheveigné gave permission by
+email on 2026-12-24 to include and distribute these versions. The choice of
+license is left to this project.
+Changes: Ported to Rust from the Python versions in meegkit 0.2.0 (entry 7), which
+follow these MATLAB functions.
+Notices: NOTICES/LICENSE-NoiseTools.txt
+
+18. EEG recording of mne-testing-data
+-------------------------------------
+
+Files: crates/dsplib/tests/data/eeg_recording_samples.f64 (the first 1000
+samples of 32 channels), crates/dsplib/tests/data/preprocessing_reference.json
+(results of processing them),
+crates/dsplib-spectrum/tests/data/specparam_reference_fooof.json and
+crates/dsplib-spectrum/tests/data/specparam_options_reference_fooof.json (Welch
+power spectra of scalp channels and spectral fits to them)
+Source: https://github.com/mne-tools/mne-testing-data, file
+NihonKohden/DA00100E.EDF, SHA-256
+b55e6bf78fcdcd49c3e0e2cf9ed74f04218f2e5bfd532f6e2384700d2a0495ef
+License: CC0, as NihonKohden/license.txt states
+Changes: The files hold samples of the recording or results computed from them.
+Notices: LICENSES/CC0-1.0.txt
+
+19. Infomap 2.16.1
+------------------
+
+Files: crates/dsplib-graph-cluster/src/infomap/bridge.cpp and
+crates/dsplib-graph-cluster/src/infomap/two_level.rs
+Source: https://pypi.org/project/infomap/2.16.1/
+License: GPL-3.0-or-later
+Use: Links the unmodified two-level optimizer through a C++ adapter.
+The source archive includes fmt and JSON for Modern C++.
+Notices: NOTICES/LICENSE-Infomap.txt, LICENSES/GPL-3.0-or-later.txt
+
+20. libleidenalg 0.13.0
+-----------------------
+
+Files, ported: crates/dsplib-graph-cluster/src/leiden/rust.rs
+Files, linked: crates/dsplib-graph-cluster/src/leiden/bridge.cpp and
+crates/dsplib-graph-cluster/src/leiden/libleidenalg.rs
+Source: https://github.com/vtraag/libleidenalg/releases/tag/0.13.0
+License: GPL-3.0-or-later
+Use: The default Rust solver follows the optimizer and RB configuration partition.
+The libleidenalg feature links them.
+Notices: NOTICES/LICENSE-libleidenalg.txt, LICENSES/GPL-3.0-or-later.txt
+
+21. SciPy 1.17.1 MINPACK
+------------------------
+
+Files: crates/dsplib-stats/src/least_squares/lm/build.rs and
+crates/dsplib-stats/src/least_squares/lm/minpack.rs
+Source: https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/__minpack.c
+License: BSD-3-Clause and MINPACK.
+Changes: The minpack feature compiles SciPy's C translation. The build removes
+the Python extension header, adds a callback context and prefixes the symbols.
+Notices: NOTICES/LICENSE-SciPy.txt, NOTICES/LICENSE-SciPy-MINPACK.txt
+
+This product includes software developed by the University of Chicago, as Operator of Argonne National Laboratory.
+
+22. VkFFT 1.3.4
+---------------
+
+Files: crates/dsplib-time-frequency/src/cwt/gpu/opencl.cpp
+Source: https://github.com/DTolm/VkFFT/tree/v1.3.4
+License: MIT
+Use: With time-frequency, the opencl feature compiles the unmodified headers into
+the library. The repository does not include them.
+Notices: NOTICES/LICENSE-VkFFT.txt
+
+23. igraph 1.0.0
+----------------
+
+Files: crates/dsplib-graph-cluster/src/leiden/rust.rs,
+crates/dsplib-graph-cluster/src/leiden/bridge.cpp,
+crates/dsplib-decomposition/src/pca/arpack.rs
+Source: https://pypi.org/project/igraph/1.0.0/ (vendor/source/igraph)
+License: GPL-2.0-or-later, used here under GPL-3.0-or-later
+Use: The default Rust Leiden solver follows the bounded random integers and the edge order.
+The libleidenalg feature links the C library without its Infomap interface.
+The optional arpack feature links GPL code from igraph. It compiles the f2c
+translations of ARPACK, LAPACK and BLAS in igraph's vendor/lapack folder.
+crates/dsplib-decomposition/src/pca/arpack.rs follows SciPy's truncated SVD and scikit-learn's PCA.
+Notices: NOTICES/LICENSE-igraph.txt, LICENSES/GPL-3.0-or-later.txt
+
+24. pyriemann 0.12
+------------------
+
+Files, ported: crates/dsplib-stats/src/covariance/riemannian/mean.rs (`mean_riemann`),
+crates/dsplib-stats/src/covariance/riemannian/distance.rs (`distance_riemann`),
+crates/dsplib-stats/src/covariance/riemannian/geodesic.rs (`geodesic_riemann`),
+crates/dsplib-stats/src/covariance/riemannian/tangent_space.rs (`tangent_space`,
+`untangent_space`), crates/dsplib-stats/src/covariance/estimation/covariances.rs
+(`covariances`),
+crates/dsplib-stats/src/covariance/estimation/robust/m_estimator.rs,
+crates/dsplib-stats/src/covariance/estimation/robust/huber.rs,
+crates/dsplib-stats/src/covariance/estimation/robust/student_t.rs and
+crates/dsplib-stats/src/covariance/estimation/robust/tyler.rs
+(`covariance_mest`),
+crates/dsplib-stats/src/covariance/estimation/shrinkage/schaefer_strimmer.rs
+(`covariance_sch`),
+crates/dsplib-stats/src/covariance/estimation/empirical/sample.rs
+(`covariance_scm`)
+Source: https://github.com/pyRiemann/pyRiemann
+License: BSD-3-Clause
+Changes: Ported to Rust to match pyriemann's results.
+Notices: NOTICES/LICENSE-pyriemann.txt
+
+25. PhysioNet EEG Motor Movement/Imagery Dataset 1.0.0
+------------------------------------------------------
+
+Files: crates/dsplib-spectrum/tests/data/eegmmidb_signals.json (60 s of eight
+channels), crates/dsplib-stats/tests/data/mean_riemann_reference_pyriemann.json
+(covariances of 2240 samples of 16 channels)
+Source: https://physionet.org/files/eegmmidb/1.0.0/S001/S001R04.edf
+License: ODC-By-1.0
+Attribution: Gerwin Schalk (2009), PhysioNet. https://doi.org/10.13026/C28G6P
+Notices: LICENSES/ODC-By-1.0.txt

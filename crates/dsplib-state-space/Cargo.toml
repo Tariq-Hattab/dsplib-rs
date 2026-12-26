@@ -1,0 +1,29 @@
+[package]
+name = "dsplib-state-space"
+version = "0.3.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Linear and extended Kalman filtering, smoothing and regression"
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+categories.workspace = true
+keywords = ["kalman", "state-space", "smoothing", "regression", "estimation"]
+
+[dependencies]
+dsplib-core.workspace = true
+dsplib-utils.workspace = true
+faer.workspace = true
+serde.workspace = true
+schemars = { workspace = true, optional = true }
+
+[features]
+schemars = ["dep:schemars", "dsplib-core/schemars", "dsplib-utils/schemars"]
+
+[dev-dependencies]
+kalmanfilt.workspace = true
+nalgebra.workspace = true
+
+[lints]
+workspace = true

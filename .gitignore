@@ -1,0 +1,7 @@
+/target
+/test-data
+/.deps
+/tmp
+/todo
+/.ruff_cache
+__pycache__/

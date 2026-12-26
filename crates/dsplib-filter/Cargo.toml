@@ -1,0 +1,52 @@
+[package]
+name = "dsplib-filter"
+version = "0.8.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Filter design, filtering, smoothing and detrending"
+license = "AGPL-3.0-or-later AND GPL-3.0-or-later AND BSD-2-Clause AND BSD-3-Clause AND LicenseRef-SciPy-optimize"
+repository.workspace = true
+publish.workspace = true
+categories.workspace = true
+keywords = ["dsp", "filtering", "fir", "iir", "smoothing"]
+
+[dependencies]
+dsplib-core.workspace = true
+dsplib-stats.workspace = true
+dsplib-tapers.workspace = true
+dsplib-utils.workspace = true
+faer.workspace = true
+filtfilt.workspace = true
+num-complex.workspace = true
+pm-remez.workspace = true
+pxfm.workspace = true
+rayon.workspace = true
+realfft.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, optional = true }
+spec_math.workspace = true
+schemars = { workspace = true, optional = true }
+
+[features]
+schemars = ["dep:schemars", "dep:serde_json", "dsplib-core/schemars", "dsplib-stats/schemars", "dsplib-tapers/schemars", "dsplib-utils/schemars"]
+
+[dev-dependencies]
+criterion.workspace = true
+jsonschema.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+tempfile.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+
+[[bench]]
+name = "iir_stages"
+harness = false
+
+[lints]
+workspace = true

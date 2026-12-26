@@ -1,0 +1,67 @@
+dsplib-time-frequency third-party notices
+=========================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. PyWavelets 1.9.0
+-------------------
+
+Files: src/dwt/extension.rs (the extension modes), src/dwt/single_level.rs
+(`dwt`, `idwt`), src/dwt/wavedec.rs (`wavedec`, `waverec`), src/dwt/denoise.rs
+(`threshold`), src/dwt/nd.rs (`dwt_coeff_len` and the axis order),
+src/dwt/multidim.rs (`dwtn`, `idwtn`, `dwt2`, `idwt2`), src/dwt/multilevel.rs
+(`wavedec2`, `wavedecn`, their inverses, the coefficient packing helpers and
+`fswavedecn`), src/dwt/stationary.rs (`swt`, `iswt`, `mra`, `imra`),
+src/dwt/stationary_nd.rs (`swtn`, `iswtn`, `swt2`, `iswt2`), src/dwt/mra_nd.rs
+(`mran`, `imran`, `mra2`, `imra2`), src/dwt/packets.rs (`WaveletPacket`),
+src/dwt/packets_nd.rs (`WaveletPacket2D`, `WaveletPacketND`),
+src/cwt/integrated_cwt.rs (`cwt`)
+Source: https://github.com/PyWavelets/pywt
+License: MIT
+Changes: Algorithms reproduced in Rust to match PyWavelets' results.
+Notices: NOTICES/LICENSE-PyWavelets.txt
+
+2. MNE-Python 1.11
+------------------
+
+Files: src/cwt/epoch_transform.rs (`tfr_array_morlet`, `tfr_array_multitaper`,
+`tfr_array_stockwell`)
+Source: https://github.com/mne-tools/mne-python
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match MNE-Python's results.
+Notices: NOTICES/LICENSE-MNE-Python.txt
+
+3. SciPy 1.17.1
+---------------
+
+Files: src/stft/spectrogram.rs (`spectrogram`),
+src/stft/spectrum_options.rs (the settings of `spectrogram`, `csd` and
+`coherence`), src/stft/istft.rs (`istft`, `check_COLA`, `check_NOLA`),
+src/stft/plan.rs (`stft`), src/stft/short_time_fft.rs (`ShortTimeFFT`),
+src/hilbert.rs (`hilbert`)
+Source: https://github.com/scipy/scipy
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match SciPy's results.
+Notices: NOTICES/LICENSE-SciPy.txt
+
+4. scikit-image 0.26.0
+----------------------
+
+Files: src/dwt/denoise.rs (the thresholds and the noise deviation of
+`denoise_wavelet` on one-dimensional input)
+Source: https://github.com/scikit-image/scikit-image
+License: BSD-3-Clause
+Changes: Algorithm reproduced in Rust to match scikit-image's results.
+Notices: NOTICES/LICENSE-scikit-image.txt
+
+5. VkFFT 1.3.4
+--------------
+
+Files: src/cwt/gpu/opencl.cpp
+Source: https://github.com/DTolm/VkFFT/tree/v1.3.4
+License: MIT
+Use: With time-frequency, the opencl feature compiles the unmodified headers into
+the library. The repository does not include them.
+Notices: NOTICES/LICENSE-VkFFT.txt

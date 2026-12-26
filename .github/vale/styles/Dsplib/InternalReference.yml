@@ -1,0 +1,8 @@
+# Shipped files must not point to the ignored notes folder.
+# .github/scripts/prose_lint.py skips this rule for files inside that folder.
+extends: existence
+message: "Internal reference '%s' in a shipped file: state the fact."
+level: error
+nonword: true
+tokens:
+  - '\btodo/(?:[\w./-]*[\w/])?'

@@ -1,0 +1,42 @@
+# Releases
+
+Each crate has its own version. [Release Please](https://github.com/googleapis/release-please)
+groups all pending releases in one pull request and updates each crate's
+changelog. The [index](../CHANGELOG.md) links to each crate's history.
+
+## Version numbers
+
+Release Please selects crates by the files a commit changes. The commit type
+determines the version increment for each crate. Before 1.0, the
+[release configuration](../.github/release-please-config.json) applies these rules.
+
+| Change | Version after 0.8.0 |
+| --- | --- |
+| Bug fix, new feature or performance improvement | 0.8.1 |
+| Breaking change | 0.9.0 |
+
+For example, a fix in `crates/dsplib-filter` can take `dsplib-filter` from
+`0.8.0` to `0.8.1` while `dsplib` stays at `0.8.0`. The pull request updates
+the crate manifest, the [workspace dependency](../Cargo.toml), the lockfile
+and the [release manifest](../.github/release-please-manifest.json).
+
+## Release checks
+
+[CI](testing.md#checks) runs the [release workflow](../.github/workflows/release.yml)
+after the selected checks pass on the current tip of `main`. A version bump and
+changelog update run the metadata and text checks. Any code in the same change
+gets its usual tests.
+
+After the pull request merges, Release Please creates a Git tag and GitHub
+release for each updated crate. Tags include the crate name, as in
+`dsplib-filter-v0.8.1`.
+
+## Publishing to crates.io
+
+The release workflow creates GitHub releases. Publishing to crates.io is a
+separate step. To check the first release of all crates, run
+`cargo publish --workspace --locked --dry-run` from the workspace root.
+Omit `--dry-run` to publish.
+
+For later releases, select the crates that changed. For example, run
+`cargo publish --locked -p dsplib-filter` to publish just the filter crate.

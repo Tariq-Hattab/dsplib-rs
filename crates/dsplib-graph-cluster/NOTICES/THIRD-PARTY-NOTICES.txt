@@ -1,0 +1,37 @@
+dsplib-graph-cluster third-party notices
+========================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. Infomap 2.16.1
+-----------------
+
+Files: src/infomap/bridge.cpp and src/infomap/two_level.rs
+Source: https://pypi.org/project/infomap/2.16.1/
+License: GPL-3.0-or-later
+Use: Links the unmodified two-level optimizer through a C++ adapter.
+The source archive includes fmt and JSON for Modern C++.
+Notices: NOTICES/LICENSE-Infomap.txt, LICENSES/GPL-3.0-or-later.txt
+
+2. libleidenalg 0.13.0
+----------------------
+
+Files, ported: src/leiden/rust.rs
+Files, linked: src/leiden/bridge.cpp and src/leiden/libleidenalg.rs
+Source: https://github.com/vtraag/libleidenalg/releases/tag/0.13.0
+License: GPL-3.0-or-later
+Use: The default Rust solver follows the optimizer and RB configuration partition.
+The libleidenalg feature links them.
+Notices: NOTICES/LICENSE-libleidenalg.txt, LICENSES/GPL-3.0-or-later.txt
+
+3. igraph 1.0.0
+---------------
+
+Files: src/leiden/rust.rs and src/leiden/bridge.cpp
+Source: https://pypi.org/project/igraph/1.0.0/ (vendor/source/igraph)
+License: GPL-2.0-or-later, used here under GPL-3.0-or-later
+Use: The default Rust Leiden solver follows the bounded random integers and the edge order.
+The libleidenalg feature links the C library without its Infomap interface.
+Notices: NOTICES/LICENSE-igraph.txt, LICENSES/GPL-3.0-or-later.txt

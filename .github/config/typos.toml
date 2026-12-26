@@ -1,0 +1,28 @@
+# Terms and identifiers that the spelling check must accept.
+[files]
+extend-exclude = ["target/**", ".deps/**", "tmp/**", "todo/**", "**/Cargo.lock", ".github/vale/**"]
+
+[default.extend-words]
+# N-dimensional arrays, PyWavelets Gaussian wavelets and NumPy ranges.
+nd = "nd"
+gaus = "gaus"
+arange = "arange"
+# SciPy numerator and denominator polynomial representation.
+ba = "ba"
+
+[default.extend-identifiers]
+# Rauch-Tung-Striebel and copyright holder names.
+Tung = "Tung"
+Greif = "Greif"
+
+[type.wavelet]
+extend-glob = ["dwt_nd_reference_pywt.json", "swt_packet_reference_pywt.json"]
+# PyWavelets approximation, detail and wavelet packet keys.
+[type.wavelet.extend-identifiers]
+daa = "daa"
+ahd = "ahd"
+haa = "haa"
+hav = "hav"
+hda = "hda"
+aadd = "aadd"
+addd = "addd"

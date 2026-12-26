@@ -1,0 +1,135 @@
+dsplib-filter third-party notices
+=================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. MNE-Python 1.11
+------------------
+
+Files: src/primitives/apply/fir/recipe.rs (the band edges, transition widths and
+filter lengths of `mne.filter.create_filter`),
+src/primitives/design/fir/multiband.rs (`_firwin_design`),
+src/primitives/design/fir/cosine_squared.rs (`design_mne_c_filter`),
+src/primitives/apply/fir/stream.rs (`_overlap_add_filter`),
+src/primitives/apply/fir/phase.rs (the `phase` options),
+src/primitives/transients/ringing_length.rs and src/report.rs
+(`estimate_ringing_samples`), src/primitives/transients/padding.rs
+(`reflect_limited` padding)
+Source: https://github.com/mne-tools/mne-python
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match MNE-Python's results.
+Notices: NOTICES/LICENSE-MNE-Python.txt
+
+2. SciPy 1.17.1
+---------------
+
+Files, ported: src/primitives/design/order.rs (`fminbound`),
+src/primitives/apply/iir/gustafsson.rs (`_filtfilt_gust`),
+src/primitives/apply/lfilter.rs (`lfilter`), src/primitives/apply/sosfilt.rs
+(`sosfilt`), src/primitives/apply/filtfilt.rs (`filtfilt`),
+src/primitives/transients/initial_conditions.rs (`lfiltic`), src/butterworth.rs
+(`buttap`), src/chebyshev.rs (`cheb1ap`, `cheb2ap`), src/elliptic.rs
+(`ellipap`), src/gammatone.rs (`gammatone`),
+scripts/make_reference_minimum_phase.py (the Hilbert method
+of `minimum_phase`)
+Files, reproduced: src/primitives/design/fir/window.rs (`firwin`, `kaiserord`,
+`kaiser_atten`), src/primitives/design/fir/frequency_sampling.rs (`firwin2`),
+src/primitives/design/fir/least_squares.rs (`firls`),
+src/primitives/apply/fir/phase.rs (`minimum_phase`),
+src/primitives/apply/fir/stream.rs (`next_fast_len`), src/savitzky_golay.rs
+(`savgol_filter`, `savgol_coeffs`), src/median.rs (`order_filter`,
+`ndimage.median_filter` and the zero padding of `medfilt`),
+src/wiener.rs (`wiener`),
+src/primitives/transients/initial_conditions.rs (`lfilter_zi`, `sosfilt_zi`),
+src/notch.rs (`iirnotch`), src/peak.rs (`iirpeak`), src/comb.rs (`iircomb`),
+src/bessel.rs (`besselap`, `bessel`), src/primitives/design/iir/iirfilter.rs
+(`iirfilter`), src/butterworth.rs (`butter`), src/chebyshev.rs (`cheby1`,
+`cheby2`), src/elliptic.rs (`ellip`), src/primitives/design/order.rs (`buttord`,
+`cheb1ord`, `cheb2ord`, `ellipord`),
+src/primitives/design/iir/iir_design.rs (`iirdesign`),
+src/primitives/design/representation/polynomial.rs (`tf2zpk`, `zpk2tf`,
+`sos2tf`, `sos2zpk`), src/primitives/design/response.rs (`freqz`, `sosfreqz`,
+`freqz_zpk`, `freqs`, `freqs_zpk`, `group_delay`),
+src/primitives/design/representation/sos.rs (`zpk2sos`, `tf2sos`),
+src/primitives/design/iir/transform.rs (`lp2lp_zpk`, `lp2hp_zpk`, `lp2bp_zpk`,
+`lp2bs_zpk`, `bilinear_zpk`, `lp2lp`, `lp2hp`, `lp2bp`, `lp2bs`, `bilinear`),
+src/detrend/mean_and_line.rs (`detrend`)
+Source: https://github.com/scipy/scipy
+License: BSD-3-Clause
+Changes: The Rust files in the first list are ports that keep SciPy's operation
+order. The Python script in that list adds rounding noise to a spectrum. In the
+second list, algorithms reproduced in Rust to match SciPy's results.
+Notices: NOTICES/LICENSE-SciPy.txt
+
+src/primitives/design/order.rs follows the bounded scalar
+minimizer behind `fminbound` in `scipy/optimize/_optimize.py`.
+Port license: LicenseRef-SciPy-optimize
+Notices: LICENSES/LicenseRef-SciPy-optimize.txt
+
+3. meegkit 0.2.0
+----------------
+
+Files, ported: src/primitives/transients/ringing_suppression.rs (`reduce_ringing`),
+src/detrend/robust.rs (`detrend` and `regress`), src/moving_average.rs
+(`smooth`)
+Source: https://github.com/nbara/python-meegkit
+License: BSD-3-Clause
+Changes: Ported to Rust to match meegkit's results. The centered moving average is
+based on `smooth`. It differs from `smooth` at the edges and for fractional widths.
+src/primitives/design/iir/rational_fit.rs
+(`prony`, `steiglitz_mcbride`), which the ringing suppression calls, is not from
+meegkit. It is written from Parks and Burrus, "Digital Filter Design" (1987), and
+Steiglitz and McBride (1965).
+Notices: NOTICES/LICENSE-meegkit.txt
+
+4. NumPy 1.26.4
+---------------
+
+Files: src/primitives/design/arithmetic.rs (complex and polynomial arithmetic),
+src/elliptic.rs (the complex `arcsinh`), src/primitives/transients/padding.rs,
+src/primitives/apply/iir/plan.rs and src/primitives/apply/fir/stream.rs (the
+`pad` modes)
+Source: https://github.com/numpy/numpy
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust, in NumPy's operation order, to
+match its results.
+Notices: NOTICES/LICENSE-NumPy.txt
+
+The complex square root in src/primitives/design/arithmetic.rs
+and the complex `arcsinh` in src/elliptic.rs follow
+`numpy/core/src/npymath/npy_math_complex.c.src`. Most of that file is taken from the
+msun library in FreeBSD.
+Port license: BSD-2-Clause
+Notices: NOTICES/LICENSE-NumPy-msun.txt
+
+5. FieldTrip 20251218
+---------------------
+
+Files, ported: src/primitives/design/fir/windowed_sinc.rs (the `firws` filter type with
+`firws`, `firwsord` and `fir_df`, and the order of the `fir` filter type),
+src/brickwall.rs (the `brickwall` filter type),
+src/primitives/apply/fir/stream.rs (the padding of `fir_filterdcpadded`),
+src/primitives/apply/fir/passes.rs and src/primitives/apply/iir/plan.rs (the
+filter directions of `filter_with_correction`)
+Source: https://github.com/fieldtrip/fieldtrip/tree/20251218/preproc
+License: GPL-3.0-or-later for the ft_preproc files, fir_df.m and
+filter_with_correction.m. GPL-2.0-or-later for firws.m, firwsord.m and
+fir_filterdcpadded.m. Used here under GPL-3.0-or-later.
+Changes: Rules, formulas and defaults reproduced in Rust to match FieldTrip's
+results.
+Notices: NOTICES/LICENSE-FieldTrip.txt, LICENSES/GPL-3.0-or-later.txt
+
+6. NoiseTools
+-------------
+
+Files: src/detrend/robust.rs (`nt_detrend` and `nt_regw`),
+src/primitives/transients/ringing_suppression.rs (`nt_deboing`)
+Source: https://github.com/adc2/NoiseTools
+License: None is stated in NoiseTools. Alain de Cheveigné gave permission by
+email on 2026-12-24 to include and distribute these versions. The choice of
+license is left to this project.
+Changes: Ported to Rust from the Python versions in meegkit 0.2.0 (entry 3), which
+follow these MATLAB functions.
+Notices: NOTICES/LICENSE-NoiseTools.txt

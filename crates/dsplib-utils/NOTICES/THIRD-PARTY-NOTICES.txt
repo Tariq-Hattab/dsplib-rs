@@ -1,0 +1,30 @@
+dsplib-utils third-party notices
+================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. SciPy 1.17.1
+---------------
+
+Files: src/integrate.rs (`simpson`)
+Source: https://github.com/scipy/scipy
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match SciPy's results.
+Notices: NOTICES/LICENSE-SciPy.txt
+
+2. NumPy 1.26.4
+---------------
+
+Files: src/polynomial.rs (`roots`), src/sum.rs (`sum`), src/random.rs (the
+legacy `RandomState` generator)
+Source: https://github.com/numpy/numpy
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust, in NumPy's operation order, to
+match its results.
+Notices: NOTICES/LICENSE-NumPy.txt
+
+The Mersenne Twister in src/random.rs follows
+`numpy/random/src/mt19937`.
+Notices: NOTICES/LICENSE-NumPy-MT19937.txt, NOTICES/LICENSE-BSD-3-Clause.txt

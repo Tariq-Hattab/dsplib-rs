@@ -1,0 +1,102 @@
+dsplib-spectrum third-party notices
+===================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. FOOOF 1.1.1
+--------------
+
+Files, ported: src/fooof.rs and the files in src/fooof/ (spectral parameterization, the
+group fit and the analysis and data utilities)
+Source: https://github.com/fooof-tools/fooof
+License: Apache-2.0
+Changes: Ported to Rust and modified.
+Notices: NOTICES/LICENSE-FOOOF.txt, LICENSES/Apache-2.0.txt
+
+2. MNE-Python 1.11
+------------------
+
+Files: src/multitaper/spectrum.rs (`psd_array_multitaper`), src/welch.rs
+(`psd_array_welch`), src/csd/matrix.rs (`csd_array_fourier`,
+`csd_array_multitaper`, `csd_array_morlet`)
+Source: https://github.com/mne-tools/mne-python
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match MNE-Python's results.
+Notices: NOTICES/LICENSE-MNE-Python.txt
+
+3. SciPy 1.17.1
+---------------
+
+Files: src/welch.rs (`welch`, `periodogram`), src/csd/pair.rs
+(`csd`, `coherence`), src/lombscargle.rs (`lombscargle`), src/peaks.rs
+(`find_peaks`, `peak_prominences`, `peak_widths`)
+Source: https://github.com/scipy/scipy
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match SciPy's results.
+Notices: NOTICES/LICENSE-SciPy.txt
+
+4. realfft 3.5.0
+----------------
+
+Files, ported: src/real_power.rs (the pass that turns a half-length complex transform
+into the bins of a real-input transform)
+Source: https://github.com/HEnquist/realfft
+License: MIT
+Changes: The even-length forward pass repeats realfft's operations in the same
+order, so the powers match its output bit for bit.
+Notices: NOTICES/LICENSE-realfft.txt
+
+5. NumPy 1.26.4
+---------------
+
+Files: src/peaks.rs (the order of `argsort`)
+Source: https://github.com/numpy/numpy
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust, in NumPy's operation order, to
+match its results.
+Notices: NOTICES/LICENSE-NumPy.txt
+
+6. nitime 0.12.1
+----------------
+
+Files: src/multitaper/jackknife.rs (`adaptive_weights` and the jackknife
+variance of the log spectrum), src/csd/matrix.rs and src/multitaper/spectrum.rs
+(the adaptive weights of MNE-Python's `_psd_from_mt_adaptive`, which MNE-Python
+modified from nitime), src/multitaper/thomson_f_test.rs (`detect_lines`)
+Source: https://github.com/nipy/nitime
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match nitime's results.
+Notices: NOTICES/LICENSE-nitime.txt
+
+7. YASA 0.6.5
+-------------
+
+Files: src/band_power.rs (`bandpower_from_psd` and its default bands)
+Source: https://github.com/raphaelvallat/yasa
+License: BSD-3-Clause
+Changes: Algorithm reproduced in Rust to match YASA's results.
+Notices: NOTICES/LICENSE-YASA.txt
+
+8. EEG recording of mne-testing-data
+------------------------------------
+
+Files: tests/data/specparam_reference_fooof.json and
+tests/data/specparam_options_reference_fooof.json (Welch power spectra of scalp
+channels and spectral fits to them)
+Source: https://github.com/mne-tools/mne-testing-data, file
+NihonKohden/DA00100E.EDF, SHA-256
+b55e6bf78fcdcd49c3e0e2cf9ed74f04218f2e5bfd532f6e2384700d2a0495ef
+License: CC0, as NihonKohden/license.txt states
+Changes: The files hold samples of the recording or results computed from them.
+Notices: LICENSES/CC0-1.0.txt
+
+9. PhysioNet EEG Motor Movement/Imagery Dataset 1.0.0
+-----------------------------------------------------
+
+Files: tests/data/eegmmidb_signals.json (60 s of eight channels)
+Source: https://physionet.org/files/eegmmidb/1.0.0/S001/S001R04.edf
+License: ODC-By-1.0
+Attribution: Gerwin Schalk (2009), PhysioNet. https://doi.org/10.13026/C28G6P
+Notices: LICENSES/ODC-By-1.0.txt

@@ -1,0 +1,82 @@
+version = 1
+
+[[annotations]]
+path = [
+    "*.md",
+    ".clang-format",
+    ".gitattributes",
+    ".github/config/deny.toml",
+    ".github/config/typos.toml",
+    ".github/config/vale.ini",
+    ".github/release-please-config.json",
+    ".github/release-please-manifest.json",
+    ".github/vale/styles/Dsplib/Acceptance.yml",
+    ".github/vale/styles/Dsplib/Artifact.yml",
+    ".github/vale/styles/Dsplib/CommentBecause.yml",
+    ".github/vale/styles/Dsplib/CommitAttribution.yml",
+    ".github/vale/styles/Dsplib/CommitSubject.yml",
+    ".github/vale/styles/Dsplib/Conformance.yml",
+    ".github/vale/styles/Dsplib/Corpus.yml",
+    ".github/vale/styles/Dsplib/DoubleHyphen.yml",
+    ".github/vale/styles/Dsplib/EmptyEmphasis.yml",
+    ".github/vale/styles/Dsplib/Evidence.yml",
+    ".github/vale/styles/Dsplib/Fixture.yml",
+    ".github/vale/styles/Dsplib/InternalReference.yml",
+    ".github/vale/styles/Dsplib/Owner.yml",
+    ".github/vale/styles/Dsplib/Preflight.yml",
+    ".github/vale/styles/Dsplib/Smoke.yml",
+    ".gitignore",
+    "Cargo.lock",
+    "Cargo.toml",
+    "NOTICES/THIRD-PARTY-NOTICES.txt",
+    "docs/*.md",
+    "scripts/references/requirements.txt",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Tariq Hattab"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# The MIT terms and original credits are in .github/vale/LICENSE-THIRD-PARTY.txt.
+
+[[annotations]]
+path = [
+    ".github/config/lychee.toml",
+    ".github/vale/styles/Dsplib/CommitBodyLength.yml",
+    ".github/vale/styles/Dsplib/CommitCoauthorAddress.yml",
+    ".github/vale/styles/Dsplib/CommitSubjectBlankLine.yml",
+    ".github/vale/styles/Dsplib/CommitSubjectLength.yml",
+    ".github/vale/styles/Dsplib/CommitSubjectMood.yml",
+    ".github/vale/styles/Dsplib/CommitTrailer.yml",
+    ".github/vale/styles/Dsplib/CommitTrailerCase.yml",
+    ".github/vale/styles/Dsplib/ConditionAsNounPhrase.yml",
+    ".github/vale/styles/Dsplib/Contrastive.yml",
+    ".github/vale/styles/Dsplib/Conversational.yml",
+    ".github/vale/styles/Dsplib/Dash.yml",
+    ".github/vale/styles/Dsplib/Judgment.yml",
+    ".github/vale/styles/Dsplib/Names.yml",
+    ".github/vale/styles/Dsplib/NegatedAction.yml",
+    ".github/vale/styles/Dsplib/ReducedNegativeClause.yml",
+    ".github/vale/styles/Dsplib/Refuse.yml",
+    ".github/vale/styles/Dsplib/Semicolon.yml",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 The hdf5-pure Authors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    ".github/vale/styles/Dsplib/Anthropomorphism.yml",
+    ".github/vale/styles/Dsplib/NegativeParallelism.yml",
+    ".github/vale/styles/Dsplib/Overused.yml",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = ["2026 The hdf5-pure Authors", "2026 Grant Mercer"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    ".github/vale/styles/Dsplib/Metaphor.yml",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Grant Mercer"
+SPDX-License-Identifier = "MIT"

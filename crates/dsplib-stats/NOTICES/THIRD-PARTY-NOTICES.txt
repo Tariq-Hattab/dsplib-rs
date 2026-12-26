@@ -1,0 +1,134 @@
+dsplib-stats third-party notices
+================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. MNE-Python 1.11
+------------------
+
+Files: src/regression.rs (`EOGRegression`)
+Source: https://github.com/mne-tools/mne-python
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match MNE-Python's results.
+Notices: NOTICES/LICENSE-MNE-Python.txt
+
+2. SciPy 1.17.1
+---------------
+
+Files, ported: src/least_squares/fit.rs, src/least_squares/options.rs,
+src/least_squares/loss.rs, src/least_squares/scale.rs,
+src/least_squares/jacobian.rs, src/least_squares/dense.rs,
+src/least_squares/bounds.rs, src/least_squares/trust_region.rs and
+src/least_squares/trf.rs (`least_squares` with `trf`, from
+`scipy/optimize/_lsq/trf.py` and `common.py`), src/least_squares/dogbox.rs
+(`scipy/optimize/_lsq/dogbox.py`), src/least_squares/lsmr.rs
+(`scipy/sparse/linalg/_isolve/lsmr.py`), src/least_squares/lm/qr.rs and
+src/least_squares/lm/iteration.rs (`lmder` in `scipy/optimize/__minpack.c`,
+SciPy's C translation of MINPACK, and `call_minpack` in `_lsq/least_squares.py`)
+Files, reproduced: src/distributions/normal.rs (`ndtr`), src/descriptive/spread.rs
+(`median_abs_deviation`, `iqr`), src/covariance/estimation/robust/mcd.rs
+(`pinvh`)
+Source: https://github.com/scipy/scipy
+License: BSD-3-Clause
+Changes: The Rust files in the first list are ports that keep SciPy's operation
+order. In the second list, algorithms reproduced in Rust to match SciPy's results.
+Notices: NOTICES/LICENSE-SciPy.txt
+
+src/least_squares/lm/qr.rs and
+src/least_squares/lm/iteration.rs follow `scipy/optimize/__minpack.c`,
+SciPy's C translation of MINPACK by
+Jorge J. More, Burton S. Garbow and Kenneth E. Hillstrom.
+Port license: Minpack
+Notices: NOTICES/LICENSE-SciPy-MINPACK.txt
+
+src/least_squares/lsmr.rs follows
+`scipy/sparse/linalg/_isolve/lsmr.py` and the rotation helper from
+`scipy/sparse/linalg/_isolve/lsqr.py`.
+Notices: NOTICES/LICENSE-SciPy-LSMR.txt
+
+3. meegkit 0.2.0
+----------------
+
+Files, ported: src/distributions/clean_distribution.rs (`fit_eeg_distribution` of
+`meegkit.utils.asr`)
+Source: https://github.com/nbara/python-meegkit
+License: BSD-3-Clause
+Changes: Ported to Rust to match meegkit's results.
+Notices: NOTICES/LICENSE-meegkit.txt
+
+4. NumPy 1.26.4
+---------------
+
+Files: src/descriptive/quantile.rs (`median`, `quantile`),
+src/covariance/estimation/empirical/correlation.rs (`corrcoef`)
+Source: https://github.com/numpy/numpy
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust, in NumPy's operation order, to
+match its results.
+Notices: NOTICES/LICENSE-NumPy.txt
+
+5. scikit-learn 1.9.1
+---------------------
+
+Files, ported: src/covariance/estimation/shrinkage/ledoit_wolf.rs (`ledoit_wolf`),
+src/covariance/estimation/shrinkage/oas.rs (`oas`),
+src/covariance/estimation/robust/mcd.rs (`fast_mcd`)
+Files, reproduced: src/covariance/estimation/sparse.rs (`graphical_lasso` of version 1.8.0)
+Source: https://github.com/scikit-learn/scikit-learn
+License: BSD-3-Clause
+Changes: The three covariance estimators are Rust ports. The other methods
+reproduce scikit-learn's results.
+Notices: NOTICES/LICENSE-scikit-learn.txt
+
+6. clean_rawdata
+----------------
+
+Files, ported: src/distributions/clean_distribution.rs (`fit_eeg_distribution`)
+Source: https://github.com/sccn/clean_rawdata/blob/master/private/fit_eeg_distribution.m
+License: GPL-3.0-or-later under the GPL-2.0-or-later grant
+Changes: Ported to Rust from the Python version in meegkit 0.2.0 (entry 3), which
+follows this MATLAB function.
+Notices: NOTICES/LICENSE-clean_rawdata.txt, LICENSES/GPL-3.0-or-later.txt
+
+7. pyriemann 0.12
+-----------------
+
+Files, ported: src/covariance/riemannian/mean.rs (`mean_riemann`),
+src/covariance/riemannian/distance.rs (`distance_riemann`),
+src/covariance/riemannian/geodesic.rs (`geodesic_riemann`),
+src/covariance/riemannian/tangent_space.rs (`tangent_space`, `untangent_space`),
+src/covariance/estimation/covariances.rs (`covariances`),
+src/covariance/estimation/robust/m_estimator.rs,
+src/covariance/estimation/robust/huber.rs,
+src/covariance/estimation/robust/student_t.rs and
+src/covariance/estimation/robust/tyler.rs (`covariance_mest`),
+src/covariance/estimation/shrinkage/schaefer_strimmer.rs (`covariance_sch`),
+src/covariance/estimation/empirical/sample.rs (`covariance_scm`)
+Source: https://github.com/pyRiemann/pyRiemann
+License: BSD-3-Clause
+Changes: Ported to Rust to match pyriemann's results.
+Notices: NOTICES/LICENSE-pyriemann.txt
+
+8. PhysioNet EEG Motor Movement/Imagery Dataset 1.0.0
+-----------------------------------------------------
+
+Files: tests/data/mean_riemann_reference_pyriemann.json (covariances of 2240
+samples of 16 channels)
+Source: https://physionet.org/files/eegmmidb/1.0.0/S001/S001R04.edf
+License: ODC-By-1.0
+Attribution: Gerwin Schalk (2009), PhysioNet. https://doi.org/10.13026/C28G6P
+Notices: LICENSES/ODC-By-1.0.txt
+
+9. SciPy 1.17.1 MINPACK
+-----------------------
+
+Files: src/least_squares/lm/build.rs and src/least_squares/lm/minpack.rs
+Source: https://github.com/scipy/scipy/blob/v1.17.1/scipy/optimize/__minpack.c
+License: BSD-3-Clause and MINPACK.
+Changes: The minpack feature compiles SciPy's C translation. The build removes
+the Python extension header, adds a callback context and prefixes the symbols.
+Notices: NOTICES/LICENSE-SciPy.txt, NOTICES/LICENSE-SciPy-MINPACK.txt
+
+This product includes software developed by the University of Chicago, as Operator of Argonne National Laboratory.

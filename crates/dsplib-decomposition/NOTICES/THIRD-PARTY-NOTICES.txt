@@ -1,0 +1,90 @@
+dsplib-decomposition third-party notices
+========================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. EEGLAB runica
+----------------
+
+Files, ported: src/ica/infomax.rs (Infomax and extended Infomax)
+Source: https://github.com/sccn/eeglab/blob/develop/functions/sigprocfunc/runica.m
+License: BSD-2-Clause
+Changes: Ported to Rust and modified. Training also restarts after a weight
+change that is not finite. The cosine of the angle between two weight changes is
+limited to the range -1 to 1.
+Notices: NOTICES/LICENSE-EEGLAB.txt
+
+2. python-picard 0.8.2
+----------------------
+
+Files, ported: src/ica/picard.rs (Picard and Picard-O), src/ica/whitening.rs (their PCA
+whitening)
+Source: https://github.com/pierreablin/picard
+License: BSD-3-Clause
+Changes: Ported to Rust.
+Notices: NOTICES/LICENSE-python-picard.txt
+
+3. MNE-Python 1.11
+------------------
+
+Files: src/ica/infomax.rs (the settings of `infomax`)
+Source: https://github.com/mne-tools/mne-python
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match MNE-Python's results.
+Notices: NOTICES/LICENSE-MNE-Python.txt
+
+4. meegkit 0.2.0
+----------------
+
+Files, ported: src/dss.rs (`dss0`, `dss1` and `pca`)
+Source: https://github.com/nbara/python-meegkit
+License: BSD-3-Clause
+Changes: Ported to Rust to match meegkit's results.
+Notices: NOTICES/LICENSE-meegkit.txt
+
+5. scikit-learn 1.9.1
+---------------------
+
+Files: src/pca/solvers.rs (`PCA`, `IncrementalPCA` and `randomized_svd`),
+src/ica/fastica.rs (`FastICA`), src/nmf.rs (`NMF`)
+Source: https://github.com/scikit-learn/scikit-learn
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match scikit-learn's
+results.
+Notices: NOTICES/LICENSE-scikit-learn.txt
+
+6. spherecluster 0.1.7
+----------------------
+
+Files: src/vmf.rs (von Mises-Fisher mixture fit),
+tests/data/vmf_mixture_reference_spherecluster.json (test reference)
+Source: https://github.com/clara-labs/spherecluster
+License: MIT
+Changes: Algorithm reproduced in Rust to match the soft and hard movMF
+fits of spherecluster. The test reference holds its fits.
+Notices: NOTICES/LICENSE-spherecluster.txt
+
+7. NoiseTools
+-------------
+
+Files: src/dss.rs (`nt_dss0`, `nt_dss1` and `nt_pcarot`)
+Source: https://github.com/adc2/NoiseTools
+License: None is stated in NoiseTools. Alain de Cheveigné gave permission by
+email on 2026-12-24 to include and distribute these versions. The choice of
+license is left to this project.
+Changes: Ported to Rust from the Python versions in meegkit 0.2.0 (entry 4), which
+follow these MATLAB functions.
+Notices: NOTICES/LICENSE-NoiseTools.txt
+
+8. igraph 1.0.0
+---------------
+
+Files: src/pca/arpack.rs
+Source: https://pypi.org/project/igraph/1.0.0/ (vendor/source/igraph)
+License: GPL-2.0-or-later, used here under GPL-3.0-or-later
+Use: The optional arpack feature links GPL code from igraph. It compiles the f2c
+translations of ARPACK, LAPACK and BLAS in igraph's vendor/lapack folder.
+src/pca/arpack.rs follows SciPy's truncated SVD and scikit-learn's PCA.
+Notices: NOTICES/LICENSE-igraph.txt, NOTICES/LICENSE-GPL-3.0-or-later.txt

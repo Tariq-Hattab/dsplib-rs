@@ -1,0 +1,33 @@
+[package]
+name = "dsplib-tapers"
+version = "0.4.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Window functions and discrete prolate spheroidal sequences"
+license = "AGPL-3.0-or-later AND BSD-3-Clause"
+repository.workspace = true
+publish.workspace = true
+categories.workspace = true
+keywords = ["dsp", "window-functions", "tapers", "dpss", "multitaper"]
+
+[dependencies]
+dsplib-core.workspace = true
+dsplib-interpolate.workspace = true
+num-complex.workspace = true
+puruspe.workspace = true
+realfft.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+schemars = { workspace = true, optional = true }
+
+[features]
+schemars = ["dep:schemars", "dsplib-core/schemars", "dsplib-interpolate/schemars"]
+
+[dev-dependencies]
+dyn-stack.workspace = true
+faer.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

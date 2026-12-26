@@ -1,0 +1,43 @@
+[package]
+name = "dsplib-spectrum"
+version = "0.6.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Power and cross spectra, peak detection and spectral models"
+license = "AGPL-3.0-or-later AND Apache-2.0 AND MIT"
+repository.workspace = true
+publish.workspace = true
+categories.workspace = true
+keywords = ["dsp", "spectral-analysis", "welch", "multitaper", "peak-detection"]
+
+[dependencies]
+dsplib-core.workspace = true
+dsplib-filter.workspace = true
+dsplib-interpolate.workspace = true
+dsplib-stats.workspace = true
+dsplib-tapers.workspace = true
+dsplib-time-frequency.workspace = true
+dsplib-utils.workspace = true
+dsplib-wavelets.workspace = true
+num-complex.workspace = true
+realfft.workspace = true
+rmpfit.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+statrs.workspace = true
+schemars = { workspace = true, optional = true }
+
+[features]
+schemars = ["dep:schemars", "dsplib-core/schemars", "dsplib-filter/schemars", "dsplib-interpolate/schemars", "dsplib-stats/schemars", "dsplib-tapers/schemars", "dsplib-time-frequency/schemars", "dsplib-utils/schemars", "dsplib-wavelets/schemars"]
+
+[dev-dependencies]
+criterion.workspace = true
+serde_json.workspace = true
+
+[[bench]]
+name = "large_fft"
+harness = false
+
+[lints]
+workspace = true

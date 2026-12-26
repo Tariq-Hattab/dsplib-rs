@@ -1,0 +1,20 @@
+version = 1
+
+[[annotations]]
+path = [
+    "Cargo.toml",
+    "NOTICES/THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/*.md",
+    "tests/data/fastica_reference_sklearn.json",
+    "tests/data/ica_options_reference.json",
+    "tests/data/ica_reference.json",
+    "tests/data/nmf_reference_sklearn.json",
+    "tests/data/pca_solvers_reference.json",
+    "tests/data/vmf_mixture_reference_spherecluster.json",
+    "tests/data/zca_reference_mpmath.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Tariq Hattab"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

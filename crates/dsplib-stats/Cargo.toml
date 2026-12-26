@@ -1,0 +1,42 @@
+[package]
+name = "dsplib-stats"
+version = "0.6.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Descriptive statistics, distributions, covariance, correlation and regression"
+license = "AGPL-3.0-or-later AND GPL-3.0-or-later AND BSD-3-Clause AND Minpack"
+repository.workspace = true
+publish.workspace = true
+categories.workspace = true
+keywords = ["statistics", "covariance", "correlation", "regression", "least-squares"]
+
+[dependencies]
+dsplib-core.workspace = true
+dsplib-utils.workspace = true
+average.workspace = true
+faer.workspace = true
+num-complex.workspace = true
+puruspe.workspace = true
+rayon.workspace = true
+serde.workspace = true
+statrs.workspace = true
+cudarc = { workspace = true, optional = true }
+schemars = { workspace = true, optional = true }
+
+[features]
+# Replaces Rust LM for every caller that shares this build of dsplib-stats.
+minpack = ["dep:cc", "dep:sha2"]
+cuda = ["dep:cudarc", "dsplib-core/cuda"]
+schemars = ["dep:schemars", "dsplib-core/schemars", "dsplib-utils/schemars"]
+
+[build-dependencies]
+cc = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+
+[dev-dependencies]
+pxfm.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

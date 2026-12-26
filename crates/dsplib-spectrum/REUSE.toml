@@ -1,0 +1,46 @@
+version = 1
+
+[[annotations]]
+path = [
+    "Cargo.toml",
+    "NOTICES/THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/*.md",
+    "tests/data/band_power_reference.json",
+    "tests/data/epoch_transform_reference_mne.json",
+    "tests/data/find_peaks_reference_scipy.json",
+    "tests/data/harmonic_regression_reference_nitime.json",
+    "tests/data/jackknife_reference_nitime.json",
+    "tests/data/multitaper_reference_mne.json",
+    "tests/data/spectrum_reference.json",
+    "tests/data/thomson_f_test_reference_nitime.json",
+    "tests/data/thomson_sinusoid_fit_reference.json",
+    "tests/data/welch_gaps_reference.json",
+    "tests/data/welch_options_reference.json",
+    "tests/data/welch_segments_reference.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Tariq Hattab"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# DA00100E from mne-testing-data. The copyright holder is unspecified.
+
+[[annotations]]
+path = [
+    "tests/data/specparam_options_reference_fooof.json",
+    "tests/data/specparam_reference_fooof.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "CC0-1.0"
+
+# PhysioNet EEG Motor Movement/Imagery Dataset, doi:10.13026/C28G6P.
+
+[[annotations]]
+path = [
+    "tests/data/eegmmidb_signals.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2009 Gerwin Schalk"
+SPDX-License-Identifier = "ODC-By-1.0"

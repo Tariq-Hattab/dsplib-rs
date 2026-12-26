@@ -1,0 +1,19 @@
+version = 1
+
+[[annotations]]
+path = [
+    "Cargo.toml",
+    "NOTICES/THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/*.md",
+    "tests/data/decimate_reference_scipy.json",
+    "tests/data/fft_resample_reference_mne.json",
+    "tests/data/fourier_resample_reference_scipy.json",
+    "tests/data/option_defaults_reference_scipy.json",
+    "tests/data/upfirdn_reference_scipy.json",
+    "tests/data/upsample_downsample_reference_matlab.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Tariq Hattab"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

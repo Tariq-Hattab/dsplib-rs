@@ -1,0 +1,35 @@
+version = 1
+
+[[annotations]]
+path = [
+    "Cargo.toml",
+    "NOTICES/THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/*.md",
+    "tests/data/attenuation_reference_mne.json",
+    "tests/data/filter_zi_reference_scipy.json",
+    "tests/data/fir_design_reference_mne.json",
+    "tests/data/fir_padding_reference_mne.json",
+    "tests/data/firwin2_options_reference_scipy.json",
+    "tests/data/firwin_options_reference_scipy.json",
+    "tests/data/gammatone_rank_and_wiener_filters_reference.json",
+    "tests/data/iir_analog_order_and_initial_state_reference_scipy.json",
+    "tests/data/iir_design_and_response_reference_scipy.json",
+    "tests/data/iir_high_order_reference_scipy.json",
+    "tests/data/iir_order_reference_scipy.json",
+    "tests/data/iircomb_reference_scipy.json",
+    "tests/data/iirdesign_reference_scipy.json",
+    "tests/data/median_reference_scipy.json",
+    "tests/data/minimum_phase_reference_scipy.json",
+    "tests/data/reduce_ringing_reference.json",
+    "tests/data/remez_options_reference_scipy.json",
+    "tests/data/savgol_reference_scipy.json",
+    "tests/data/smoother_reference_scipy.json",
+    "tests/data/tf2sos_reference_scipy.json",
+    "tests/data/transfer_filter_reference_scipy.json",
+    "tests/data/yulewalk_reference_matlab.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Tariq Hattab"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

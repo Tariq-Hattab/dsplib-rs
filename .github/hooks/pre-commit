@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Tariq Hattab
+# SPDX-FileContributor: Tariq Hattab
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+set -eu
+if [ "$(git config --local --get dsplib.requireNoreply || :)" = true ]; then
+  for role in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+    case "$(git var "$role")" in
+    *"@users.noreply.github.com>"*) ;;
+    *)
+      echo "$role must use a GitHub noreply address in this checkout." >&2
+      exit 1
+      ;;
+    esac
+  done
+fi
+git diff --cached --check
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "Install Gitleaks 8.30.1 to check staged changes. See CONTRIBUTING.md." >&2
+  exit 1
+fi
+gitleaks git --pre-commit --staged --redact --no-banner
+exec sh .github/hooks/python.sh .github/scripts/check_staged.py

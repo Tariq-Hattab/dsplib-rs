@@ -1,0 +1,16 @@
+{
+  "crates/dsplib": "0.8.0",
+  "crates/dsplib-core": "0.4.0",
+  "crates/dsplib-decomposition": "0.6.0",
+  "crates/dsplib-filter": "0.8.0",
+  "crates/dsplib-graph-cluster": "0.2.0",
+  "crates/dsplib-interpolate": "0.2.0",
+  "crates/dsplib-multirate": "0.7.0",
+  "crates/dsplib-spectrum": "0.6.0",
+  "crates/dsplib-state-space": "0.3.0",
+  "crates/dsplib-stats": "0.6.0",
+  "crates/dsplib-tapers": "0.4.0",
+  "crates/dsplib-time-frequency": "0.5.0",
+  "crates/dsplib-utils": "0.2.0",
+  "crates/dsplib-wavelets": "0.2.0"
+}

@@ -1,0 +1,36 @@
+[package]
+name = "dsplib-decomposition"
+version = "0.6.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Principal, independent and canonical components, matrix factorization and directional mixtures"
+license = "AGPL-3.0-or-later AND BSD-2-Clause AND BSD-3-Clause"
+repository.workspace = true
+publish.workspace = true
+categories.workspace = true
+keywords = ["pca", "ica", "nmf", "source-separation", "decomposition"]
+
+[dependencies]
+dsplib-core.workspace = true
+dsplib-stats.workspace = true
+dsplib-utils.workspace = true
+faer.workspace = true
+linfa.workspace = true
+linfa-reduction.workspace = true
+ndarray.workspace = true
+serde.workspace = true
+statrs.workspace = true
+schemars = { workspace = true, optional = true }
+
+[features]
+# The ARPACK solver links GPL code from igraph.
+arpack = []
+schemars = ["dep:schemars", "dsplib-core/schemars", "dsplib-utils/schemars"]
+
+[dev-dependencies]
+dyn-stack.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

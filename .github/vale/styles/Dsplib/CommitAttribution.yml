@@ -1,0 +1,12 @@
+# Commit messages carry no tool attribution, in a trailer or in the body.
+extends: existence
+message: "Tool attribution in a commit message: '%s'. Remove it."
+level: error
+scope: raw
+nonword: true
+tokens:
+  - '(?mi)^(?:Co-authored-by|Assisted-by|Generated-by|Signed-off-by):[^\n]*\b(?:claude|anthropic|sonnet|opus|haiku|gpt|chatgpt|openai|codex|copilot|cody|tabnine|bard|gemini|jules|deepseek|grok|qwen|kimi|mistral|llama|gemma|cursor|windsurf|devin|aider|cline|opencode|roo|amp|augment|llm|ai\s+agent|assistant|noreply@anthropic\.com)\b'
+  - '(?mi)^Assisted-by:'
+  - '(?i)generated\s+(?:with|by)\s+\[?(?:claude|codex|copilot|chatgpt|cursor|devin)'
+  - '\x{1F916}'
+  - '\bclaude\.ai/code/session_\w+'

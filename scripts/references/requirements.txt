@@ -1,0 +1,11 @@
+# Recording tests. scripts/verify.ps1 runs the generators in crates/dsplib/scripts.
+# Use Python 3.11 or 3.12 for these pins.
+numpy==1.26.4
+scipy==1.17.1
+pyEDFlib==0.1.42
+mne==1.11.0
+# Additional packages for crates/dsplib/scripts/make_reference_preproc.py.
+# See docs/testing.md for the versions used by other generators.
+PyWavelets==1.9.0
+scikit-image==0.26.0
+meegkit==0.2.0

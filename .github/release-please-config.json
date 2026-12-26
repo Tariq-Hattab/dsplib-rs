@@ -1,0 +1,216 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/v17.6.0/schemas/config.json",
+  "release-type": "rust",
+  "include-component-in-tag": true,
+  "changelog-path": "CHANGELOG.md",
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": true,
+  "separate-pull-requests": false,
+  "packages": {
+    "crates/dsplib": {
+      "component": "dsplib",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib')].version"
+        }
+      ]
+    },
+    "crates/dsplib-core": {
+      "component": "dsplib-core",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-core')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-core'].version"
+        }
+      ]
+    },
+    "crates/dsplib-decomposition": {
+      "component": "dsplib-decomposition",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-decomposition')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-decomposition'].version"
+        }
+      ]
+    },
+    "crates/dsplib-filter": {
+      "component": "dsplib-filter",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-filter')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-filter'].version"
+        }
+      ]
+    },
+    "crates/dsplib-graph-cluster": {
+      "component": "dsplib-graph-cluster",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-graph-cluster')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-graph-cluster'].version"
+        }
+      ]
+    },
+    "crates/dsplib-interpolate": {
+      "component": "dsplib-interpolate",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-interpolate')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-interpolate'].version"
+        }
+      ]
+    },
+    "crates/dsplib-multirate": {
+      "component": "dsplib-multirate",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-multirate')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-multirate'].version"
+        }
+      ]
+    },
+    "crates/dsplib-spectrum": {
+      "component": "dsplib-spectrum",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-spectrum')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-spectrum'].version"
+        }
+      ]
+    },
+    "crates/dsplib-state-space": {
+      "component": "dsplib-state-space",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-state-space')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-state-space'].version"
+        }
+      ]
+    },
+    "crates/dsplib-stats": {
+      "component": "dsplib-stats",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-stats')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-stats'].version"
+        }
+      ]
+    },
+    "crates/dsplib-tapers": {
+      "component": "dsplib-tapers",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-tapers')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-tapers'].version"
+        }
+      ]
+    },
+    "crates/dsplib-time-frequency": {
+      "component": "dsplib-time-frequency",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-time-frequency')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-time-frequency'].version"
+        }
+      ]
+    },
+    "crates/dsplib-utils": {
+      "component": "dsplib-utils",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-utils')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-utils'].version"
+        }
+      ]
+    },
+    "crates/dsplib-wavelets": {
+      "component": "dsplib-wavelets",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "/Cargo.lock",
+          "jsonpath": "$.package[?(@.name.value=='dsplib-wavelets')].version"
+        },
+        {
+          "type": "toml",
+          "path": "/Cargo.toml",
+          "jsonpath": "$.workspace.dependencies['dsplib-wavelets'].version"
+        }
+      ]
+    }
+  }
+}

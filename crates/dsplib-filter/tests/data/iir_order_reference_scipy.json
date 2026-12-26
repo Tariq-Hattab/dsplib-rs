@@ -1,0 +1,978 @@
+{
+  "scipy_version": "1.17.1",
+  "rate": 1000.0,
+  "cases": [
+    {
+      "family": "butterworth",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 12,
+      "natural_hz": [105.38763656811085]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 16,
+      "natural_hz": [100.01388391371643]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 25,
+      "natural_hz": [107.25001947323747]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 8,
+      "natural_hz": [407.6334771254559]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 10,
+      "natural_hz": [400.0222107949856]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 16,
+      "natural_hz": [410.4769076961914]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 12,
+      "natural_hz": [142.87182335146704]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 16,
+      "natural_hz": [149.98089241272731]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 25,
+      "natural_hz": [140.5348203106393]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [8.446713994585064]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 5,
+      "natural_hz": [9.995255305109493]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 7,
+      "natural_hz": [7.6459702890015855]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 9,
+      "natural_hz": [97.26350728789413, 204.5011585509803]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 11,
+      "natural_hz": [99.99228628834224, 200.01248162297247]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 18,
+      "natural_hz": [96.16417245488805, 206.3515713320779]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 5,
+      "natural_hz": [7.772464397812628, 12.35109314792119]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 6,
+      "natural_hz": [7.9993665789199495, 12.000949706558382]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 9,
+      "natural_hz": [7.638530434690708, 12.567519391961014]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 9,
+      "natural_hz": [77.08208532191055, 242.78947877340633]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 11,
+      "natural_hz": [73.8002452109826, 249.97789423118795]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 18,
+      "natural_hz": [78.36172460606322, 240.0659058644844]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [53.86729460889508, 279.7432267146811]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 6,
+      "natural_hz": [47.34981008489974, 299.95130431629474]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 9,
+      "natural_hz": [55.46375271292126, 275.0725563663301]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 6,
+      "natural_hz": [55.78671257888276, 64.44516638213743]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 8,
+      "natural_hz": [55.30981604832941, 64.99675546239853]
+    },
+    {
+      "family": "butterworth",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 13,
+      "natural_hz": [55.91378735919614, 64.29969483353489]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 6,
+      "natural_hz": [100.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 8,
+      "natural_hz": [100.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 12,
+      "natural_hz": [100.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 5,
+      "natural_hz": [400.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 6,
+      "natural_hz": [400.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 9,
+      "natural_hz": [400.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 6,
+      "natural_hz": [150.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 8,
+      "natural_hz": [150.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 12,
+      "natural_hz": [150.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 3,
+      "natural_hz": [10.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [10.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 6,
+      "natural_hz": [10.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 5,
+      "natural_hz": [100.0, 200.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 7,
+      "natural_hz": [100.0, 200.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 10,
+      "natural_hz": [100.0, 200.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [8.0, 12.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [8.0, 12.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 7,
+      "natural_hz": [8.0, 12.0]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 5,
+      "natural_hz": [73.79119322487959, 249.99943391621585]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 7,
+      "natural_hz": [73.79119322487962, 249.99943391621585]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 10,
+      "natural_hz": [73.79119322487959, 249.99943391621585]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 3,
+      "natural_hz": [47.33461696177823, 299.99958204988417]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [47.334616961778295, 299.99958204988417]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 6,
+      "natural_hz": [47.334616961778316, 299.99958204988417]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [55.307860787258356, 64.99882314424448]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 5,
+      "natural_hz": [55.307860787258356, 64.99882314424448]
+    },
+    {
+      "family": "chebyshev_i",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 8,
+      "natural_hz": [55.307860787258356, 64.99882314424448]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 6,
+      "natural_hz": [147.51205530530726]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 8,
+      "natural_hz": [143.23819988276583]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 12,
+      "natural_hz": [146.19604255833352]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 5,
+      "natural_hz": [443.23990021012776]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 6,
+      "natural_hz": [446.53660058552384]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 9,
+      "natural_hz": [448.3984899872867]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 6,
+      "natural_hz": [101.83234214737254]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 8,
+      "natural_hz": [105.1001380224611]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 12,
+      "natural_hz": [102.82202570210066]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 3,
+      "natural_hz": [2.6812476297489654]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [2.924506507214936]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 6,
+      "natural_hz": [2.7529100402476563]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 5,
+      "natural_hz": [76.14579821078924, 244.813403628307]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 7,
+      "natural_hz": [79.99354666291562, 236.65878820065336]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 10,
+      "natural_hz": [76.74252402922235, 243.52281174957443]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [6.17952437456781, 15.531522617683095]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [5.1083275270139925, 18.782268108339828]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 7,
+      "natural_hz": [5.700428432019036, 16.834854781589353]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 5,
+      "natural_hz": [98.0552349588774, 203.18176923800664]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 7,
+      "natural_hz": [94.7321607517595, 208.79728459948532]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 10,
+      "natural_hz": [97.55201261690543, 204.01773344362343]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 3,
+      "natural_hz": [98.1606936096433, 182.86449587442124]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [95.3681667385045, 187.3525595956443]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 6,
+      "natural_hz": [97.32755675237753, 184.18597990065146]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [57.92878881769713, 62.073841165562264]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 5,
+      "natural_hz": [57.977594365888784, 62.02175760763716]
+    },
+    {
+      "family": "chebyshev_ii",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 8,
+      "natural_hz": [57.891292130027274, 62.113913007917006]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [100.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 5,
+      "natural_hz": [100.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [100.0],
+      "stop_hz": [150.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 8,
+      "natural_hz": [100.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [400.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 5,
+      "natural_hz": [400.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [400.0],
+      "stop_hz": [450.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 7,
+      "natural_hz": [400.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [150.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 5,
+      "natural_hz": [150.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [150.0],
+      "stop_hz": [100.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 8,
+      "natural_hz": [150.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 3,
+      "natural_hz": [10.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 3,
+      "natural_hz": [10.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [10.0],
+      "stop_hz": [2.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 5,
+      "natural_hz": [10.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [100.0, 200.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 5,
+      "natural_hz": [100.0, 200.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [100.0, 200.0],
+      "stop_hz": [50.0, 250.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 7,
+      "natural_hz": [100.0, 200.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 3,
+      "natural_hz": [8.0, 12.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [8.0, 12.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [8.0, 12.0],
+      "stop_hz": [5.0, 30.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 5,
+      "natural_hz": [8.0, 12.0]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 4,
+      "natural_hz": [73.79090988983748, 249.99943391621585]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 5,
+      "natural_hz": [73.79090988983747, 249.99943391621585]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [50.0, 250.0],
+      "stop_hz": [100.0, 200.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 7,
+      "natural_hz": [73.79090988983747, 249.99943391621585]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 3,
+      "natural_hz": [47.33465761943123, 299.99958204988417]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [47.33465761943122, 299.99958204988417]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [40.0, 300.0],
+      "stop_hz": [100.0, 180.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 5,
+      "natural_hz": [47.33465761943097, 299.99958204988417]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 1.0,
+      "stop_attenuation_db": 40.0,
+      "order": 3,
+      "natural_hz": [55.30786147509763, 64.99882314424448]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 3.0,
+      "stop_attenuation_db": 60.0,
+      "order": 4,
+      "natural_hz": [55.30786147509763, 64.99882314424448]
+    },
+    {
+      "family": "elliptic",
+      "pass_hz": [55.0, 65.0],
+      "stop_hz": [58.0, 62.0],
+      "pass_ripple_db": 0.1,
+      "stop_attenuation_db": 80.0,
+      "order": 6,
+      "natural_hz": [55.30786147509763, 64.99882314424448]
+    }
+  ]
+}

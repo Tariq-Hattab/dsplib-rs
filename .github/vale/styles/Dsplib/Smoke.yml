@@ -1,0 +1,8 @@
+# "Smoke test" leaves the check unstated. Name what runs and what it confirms.
+extends: existence
+message: "Smoke '%s': say what the check runs and what it confirms."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\bsmoke\b'

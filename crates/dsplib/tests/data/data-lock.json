@@ -1,0 +1,1026 @@
+{
+  "lockVersion": 1,
+  "note": "Each entry identifies a test input or reference output, its generator or source, and the package versions used.",
+  "files": [
+    {
+      "path": "crates/dsplib-graph-cluster/tests/data/karate_partitions_reference_networkx.json",
+      "byteLength": 1966,
+      "sha256": "8db13ad9c64f358f184db042f9aa22459287edb3bb9e3064c093f2baebfff283",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-graph-cluster/scripts/make_reference_karate_partitions.py",
+      "toolboxes": {
+        "networkx": "3.5"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-graph-cluster/tests/data/infomap_reference.json",
+      "byteLength": 426985,
+      "sha256": "cb93cf2c3196ff96a38c02e8cae86f1b3a91066898e4f88f6192afaba634e553",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-graph-cluster/scripts/make_reference_infomap.py",
+      "toolboxes": {
+        "infomap": "2.16.1",
+        "networkx": "3.6.1",
+        "numpy": "2.4.6"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-decomposition/tests/data/ica_reference.json",
+      "byteLength": 1755039,
+      "sha256": "ab64981921d36dd6de4efd1130d5c0caacbc40db6ec391365f108dc75f514cdb",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-decomposition/scripts/make_reference_ica.py",
+      "toolboxes": {
+        "numpy": "1.26.4",
+        "python-picard": "0.8.2",
+        "scikit-learn": "1.9.1"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-decomposition/tests/data/nmf_reference_sklearn.json",
+      "byteLength": 157273,
+      "sha256": "f6ce50e4763ccbee6093c0497f40d10672440f1769ca711fbde8223e6c2bf82d",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-decomposition/scripts/make_reference_nmf.py",
+      "toolboxes": {
+        "scikit-learn": "1.9.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/band_power_reference.json",
+      "byteLength": 651,
+      "sha256": "7664d612525c1f335b10e1389a7e8a91bee04647808b9ea95cce4b237d74cb07",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_band_power.py",
+      "toolboxes": {
+        "yasa": "0.6.5",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pandas": "3.0.5"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/multitaper_reference_mne.json",
+      "byteLength": 498604,
+      "sha256": "f039fa851b95b99894008a8dc3cddedf7395520854bed9e0abbb4db19cb2aec8",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_multitaper.py",
+      "toolboxes": {
+        "mne": "1.11.0",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/specparam_reference_fooof.json",
+      "byteLength": 153325,
+      "sha256": "d4a6136fae0e8fc148c0e177fdc353e8f2e8a5b19b14ea366578c84c3a1065ef",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_specparam.py",
+      "toolboxes": {
+        "fooof": "1.1.1",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "source": {
+        "dataset": "MNE testing data",
+        "url": "https://github.com/mne-tools/mne-testing-data/blob/33ef2a6f6345a1adf8764f8f63725f0ed9e4bb92/NihonKohden/DA00100E.EDF",
+        "sha256": "b55e6bf78fcdcd49c3e0e2cf9ed74f04218f2e5bfd532f6e2384700d2a0495ef",
+        "license": "CC0-1.0",
+        "license_url": "https://github.com/mne-tools/mne-testing-data/blob/master/NihonKohden/license.txt"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-decomposition/tests/data/fastica_reference_sklearn.json",
+      "byteLength": 1757575,
+      "sha256": "4c0321b0621f53b0b19354774182d91c9cf1147ea8d1182536d4744f56a14b0a",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-decomposition/scripts/make_reference_fastica.py",
+      "toolboxes": {
+        "scikit-learn": "1.9.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/attenuation_reference_mne.json",
+      "byteLength": 74168,
+      "sha256": "deb04046ba5e743f8581cdfc73233759a690e78622055c2bfcac1594ada3219a",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_attenuation.py",
+      "toolboxes": {
+        "mne": "1.11.0",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib/tests/data/firls_reference_scipy.json",
+      "byteLength": 13883,
+      "sha256": "3cbe0c7df901b5df9d40851314154ab3ee1256526f9bbbac6a7ec150119f85d9",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib/scripts/make_reference_firls.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-tapers/tests/data/window_reference_scipy.json",
+      "byteLength": 158952,
+      "sha256": "f203258e3f15834def523d9a6ae87a6a425b275debcb7cafccfa92e5712275c9",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-tapers/scripts/make_reference_window.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib/tests/data/firwin_reference_scipy.json",
+      "byteLength": 56270,
+      "sha256": "2a0af906abf2720897b1b8f5852b3d66873b8a044b68da42fb32bd9f13aeed13",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib/scripts/make_reference_firwin.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/quantile_reference_numpy.json",
+      "byteLength": 7432,
+      "sha256": "2458cc84cac7f122236fa514784ef22648617f5e7b002239293619d486293cda",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_quantile.py",
+      "toolboxes": {
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/median_reference_scipy.json",
+      "byteLength": 7486,
+      "sha256": "2dd19d56c2ea3c8567a09ca0418ae0fbdb17c183a7c0acb3b26922549cbe2a7d",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_median.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/savgol_reference_scipy.json",
+      "byteLength": 25462,
+      "sha256": "a626f58655db88cc3622bdf5726610913a9684bbe87329af4bed62a223c0a2d9",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_savgol.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/smoother_reference_scipy.json",
+      "byteLength": 168116,
+      "sha256": "7c5d2d60e0989c04ae0968fd8b625564ca46208b668f06de3b609586641589e1",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_smoother.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/fir_padding_reference_mne.json",
+      "byteLength": 288862,
+      "sha256": "977de9ba6cbe493415ba020149f6a80cfca9999b0dccbde7788b3fd050161c6a",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_fir_padding.py",
+      "toolboxes": {
+        "mne": "1.11.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-time-frequency/tests/data/dwt_mode_reference_pywt.json",
+      "byteLength": 427201,
+      "sha256": "db3cb0efbfa176d2a07be357ace72c647b53bf86c2b2fc4965389e96d8126f9d",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-time-frequency/scripts/make_reference_dwt_mode.py",
+      "toolboxes": {
+        "PyWavelets": "1.8.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-time-frequency/tests/data/dwt_wavelet_reference_pywt.json",
+      "byteLength": 1015206,
+      "sha256": "c4d0ade95661bcc2ee7de5014383ff4cbafe048f985c0ed6692fcd62823cf85f",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-time-frequency/scripts/make_reference_dwt_wavelet.py",
+      "toolboxes": {
+        "PyWavelets": "1.8.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-time-frequency/tests/data/stft_boundary_reference_scipy.json",
+      "byteLength": 416602,
+      "sha256": "1ca2daa3f64c0151786c99f659048aae8f96b9dde12e8e52dfa5ed45e673f9aa",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-time-frequency/scripts/make_reference_stft_boundary.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/welch_options_reference.json",
+      "byteLength": 22309,
+      "sha256": "456e41b0ee5b7d25f5c4f0f3fd74a464fb860c574d46ce3a02d197b31fb86b2e",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_welch_options.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "mne": "1.11.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-multirate/tests/data/decimate_reference_scipy.json",
+      "byteLength": 79532,
+      "sha256": "bb20ccef899fdf22b405cf6b8fc632c9fb0874e3003c41461ecb0c7c10a2b278",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-multirate/scripts/make_reference_decimate.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-multirate/tests/data/upfirdn_reference_scipy.json",
+      "byteLength": 267157,
+      "sha256": "c67df32273e410c0260fb272d77807a2941d9e10cd70d78f79b54230e7974ea6",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-multirate/scripts/make_reference_upfirdn.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/welch_segments_reference.json",
+      "byteLength": 272353,
+      "sha256": "728325ec3b90fcdaa7ae570284c42fa462f105bfb6bea72f67a9c216789e8a63",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_welch_segments.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "mne": "1.11.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/welch_gaps_reference.json",
+      "byteLength": 126031,
+      "sha256": "2d0b503c598bd08b361c324a7fdc49b0a43cecb5079ee83b4c9b83c136ab7d7e",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_welch_gaps.py",
+      "toolboxes": {
+        "mne": "1.11.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/iir_high_order_reference_scipy.json",
+      "byteLength": 568848,
+      "sha256": "a80c5f5ad342ef2c6740413bc3970385062193abd0e0189e31be85cbaacb6ed4",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_iir_high_order.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4",
+        "mpmath": "1.4.1"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/filter_zi_reference_scipy.json",
+      "byteLength": 5040,
+      "sha256": "ff4f9cf384cb3c0f7ab45c9425230e393954847e75af23fe13f2358eb26d5cb6",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_filter_zi.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/iircomb_reference_scipy.json",
+      "byteLength": 238780,
+      "sha256": "6d9ab29f46c9db703d19a11a82907810c4a034f1c91dc070b9be674b43a8b888",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_iircomb.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/firwin_options_reference_scipy.json",
+      "byteLength": 35589,
+      "sha256": "d76903f708e194fa4bd1993fc42adfec04f3d6cba70b6f62cae301d2fedcc28c",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_firwin_options.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/firwin2_options_reference_scipy.json",
+      "byteLength": 14367,
+      "sha256": "ed5f2e1436372c59d45080032b9bc9c39526f53f9d8f3bf37ecbf1c31d4bfb55",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_firwin2_options.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/remez_options_reference_scipy.json",
+      "byteLength": 9270,
+      "sha256": "a3842527482615aba198c1ff761061d169e23a62d86724910afb23bee98dfae9",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_remez_options.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/iir_order_reference_scipy.json",
+      "byteLength": 24813,
+      "sha256": "14b36aec3188149afa73d21d7347705cb47856d54d4b8a3c2cf473e7f5e4c7ea",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_iir_order.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/iirdesign_reference_scipy.json",
+      "byteLength": 123824,
+      "sha256": "2e69c337012cae9cbbed97133e4eb2c3fefb5107f0dbf9e257c0df315ef25d6f",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_iirdesign.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/tf2sos_reference_scipy.json",
+      "byteLength": 50218,
+      "sha256": "b49dbca397b276218599005461242203d63a7b8b33097ec9628d37f8a8bc6218",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_tf2sos.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/minimum_phase_reference_scipy.json",
+      "byteLength": 70542,
+      "sha256": "c4b178cdb8b8ccf23ecf2391966ca023b0b9b112e2e7e17f1f3d8cd692de6f59",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_minimum_phase.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-multirate/tests/data/fft_resample_reference_mne.json",
+      "byteLength": 516817,
+      "sha256": "b986740db3cf1141b346c69b656abebd1d12ac1ec13f2d05e407feea259469a4",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-multirate/scripts/make_reference_fft_resample.py",
+      "toolboxes": {
+        "mne": "1.11.0",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-multirate/tests/data/fourier_resample_reference_scipy.json",
+      "byteLength": 497070,
+      "sha256": "e79cfd4f85535bbeda5a07858b67d38fcee2247f0c71eae69f4f7917ad2fc5ea",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-multirate/scripts/make_reference_fourier_resample.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/fir_design_reference_mne.json",
+      "byteLength": 5183028,
+      "sha256": "113aba51335336174f9611375a038e3e331b76b88e89f9979b51a831dfc8df2c",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_fir_design.py",
+      "toolboxes": {
+        "mne": "1.11.0",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/transfer_filter_reference_scipy.json",
+      "byteLength": 560445,
+      "sha256": "4aa52f9c70b316eece1918a78a62e328f541a22de74bef5567d422422643fb1a",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_transfer_filter.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-decomposition/tests/data/ica_options_reference.json",
+      "byteLength": 898887,
+      "sha256": "f10e53aa41a1e3263b9aa5f15a9a75ed188ffd59ee4e47f5d3bc0145a60bfc11",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-decomposition/scripts/make_reference_ica_options.py",
+      "toolboxes": {
+        "python-picard": "0.8.2",
+        "scikit-learn": "1.9.1",
+        "mne": "1.11.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/iir_design_and_response_reference_scipy.json",
+      "byteLength": 243701,
+      "sha256": "72875ff61268a42a01ffb3b6a80c68757ebee726b3ddd10b5c641258b326acb3",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_iir_design_and_response.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/gammatone_rank_and_wiener_filters_reference.json",
+      "byteLength": 743367,
+      "sha256": "2ae092cb765f1eb8184b671cf26e6d6b572673d326c3a10a9320fa9d293edf18",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_gammatone_rank_and_wiener_filters.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4",
+        "mne": "1.11.0"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/least_squares_reference_scipy.json",
+      "byteLength": 179264,
+      "sha256": "11b43dd1239698f624c4dad4e72757bb8f1848929db543cea85b49acbbea7cb1",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_least_squares.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib/tests/data/dss_detrend_options_reference.json",
+      "byteLength": 706691,
+      "sha256": "78acdea862d5d487e1113154518db136449e2a764c793e08611fe2d7093e342b",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib/scripts/make_reference_dss_detrend_options.py",
+      "toolboxes": {
+        "meegkit": "0.2.0",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/find_peaks_reference_scipy.json",
+      "byteLength": 161716,
+      "sha256": "c5c5507b5f4e0158a2d6d33fbdce46a2549026d4efaccf9f244beac9c91923f2",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_find_peaks.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/epoch_transform_reference_mne.json",
+      "byteLength": 864528,
+      "sha256": "eca9efd85eba216e4f00af7a29679cd438c7fdc0fb10741a0548b7b1c65edff2",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_epoch_transform.py",
+      "toolboxes": {
+        "mne": "1.11.0",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/spectrum_reference.json",
+      "byteLength": 1112856,
+      "sha256": "c6d84ecf10250ca62b6bf9d847f69ec5a18d0aee5f9063c1da44031bcfcbaae5",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_spectrum.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "mne": "1.11.0",
+        "PyWavelets": "1.9.0",
+        "nitime": "0.12.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-time-frequency/tests/data/swt_packet_reference_pywt.json",
+      "byteLength": 968346,
+      "sha256": "92b7a62a9dfd62caf5c3e56fc8c8d98a85d8e26627a760555e4216387bab6817",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-time-frequency/scripts/make_reference_swt_packet.py",
+      "toolboxes": {
+        "PyWavelets": "1.8.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib/tests/data/pca_regression_reference.json",
+      "byteLength": 595610,
+      "sha256": "8f2085674df81c7a1ddb34e0147d7aeafd84d635c616312bf2248a4437910ff8",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib/scripts/make_reference_pca_regression.py",
+      "toolboxes": {
+        "scikit-learn": "1.9.1",
+        "mne": "1.11.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/specparam_options_reference_fooof.json",
+      "byteLength": 74798,
+      "sha256": "b810ecda6761bcb1c8b463999ceada379cd3a47abe31294b52ec0121fbd7f19a",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_specparam_options.py",
+      "toolboxes": {
+        "fooof": "1.1.1",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "source": {
+        "dataset": "MNE testing data",
+        "url": "https://github.com/mne-tools/mne-testing-data/blob/33ef2a6f6345a1adf8764f8f63725f0ed9e4bb92/NihonKohden/DA00100E.EDF",
+        "sha256": "b55e6bf78fcdcd49c3e0e2cf9ed74f04218f2e5bfd532f6e2384700d2a0495ef",
+        "license": "CC0-1.0",
+        "license_url": "https://github.com/mne-tools/mne-testing-data/blob/master/NihonKohden/license.txt"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-decomposition/tests/data/pca_solvers_reference.json",
+      "byteLength": 996706,
+      "sha256": "167a26e20693c7b5ccf53132acc1f470a4fee2e8786d54faf26ab7b521466b25",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-decomposition/scripts/make_reference_pca_solvers.py",
+      "toolboxes": {
+        "scikit-learn": "1.9.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib/tests/data/complex_window_and_wavelet_spectra_reference.json",
+      "byteLength": 1055616,
+      "sha256": "5c4aded3f4d421f61d99dbf890b455b4c794d61f9123065a26c570e74700429d",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib/scripts/make_reference_complex_window_and_wavelet_spectra.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "mne": "1.11.0",
+        "PyWavelets": "1.9.0",
+        "nitime": "0.12.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/jackknife_reference_nitime.json",
+      "byteLength": 297567,
+      "sha256": "b0098b2342623680379322d36806e4a6a258d1f6e5467d285a0a93d1b5ce3f92",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_jackknife.py",
+      "toolboxes": {
+        "nitime": "0.12.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-multirate/tests/data/option_defaults_reference_scipy.json",
+      "byteLength": 79717,
+      "sha256": "f28ecb1f22abe82809cd37d5487a9e5289b1285b97e7ebfc8284280406399c0b",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-multirate/scripts/make_reference_option_defaults.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/iir_analog_order_and_initial_state_reference_scipy.json",
+      "byteLength": 89385,
+      "sha256": "e1a8f0a9cf29f344075e735e5a7021454870b73503ba361f089bb55e7770f04d",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_iir_analog_order_and_initial_state.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/reduce_ringing_reference.json",
+      "byteLength": 294918,
+      "sha256": "a65f981f380729dff172431f5e9aeb8c97ea59e4376049d1ddd3e22c5dd593bc",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_reduce_ringing.py",
+      "toolboxes": {
+        "meegkit": "0.2.0",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-time-frequency/tests/data/dwt_nd_reference_pywt.json",
+      "byteLength": 1242993,
+      "sha256": "919602a674dcef9f3c1c919f61818d0221f550dbdb07662af474209a833999ad",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-time-frequency/scripts/make_reference_dwt_nd.py",
+      "toolboxes": {
+        "PyWavelets": "1.8.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/correlation_reference_numpy.json",
+      "byteLength": 2553999,
+      "sha256": "0c76dfdccb54e04921df862bb7093c581a0a7896081291a950ec849d6851bbf6",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_correlation.py",
+      "toolboxes": {
+        "numpy": "2.4.6"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/rank_correlation_reference_scipy.json",
+      "byteLength": 54980,
+      "sha256": "431b72615604aa879dac22b705a109554e7e0b6d287b97714e91c6ecd43d49ec",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_rank_correlation.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-decomposition/tests/data/vmf_mixture_reference_spherecluster.json",
+      "byteLength": 259117,
+      "sha256": "33c60c1a79b878b224eb7d696a42bdfd27a00941dd17b1bf1f582f4e05a92aba",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-decomposition/scripts/make_reference_vmf_mixture.py",
+      "toolboxes": {
+        "spherecluster": "0.1.7",
+        "scikit-learn": "0.21.3",
+        "numpy": "1.17.5",
+        "scipy": "1.3.3",
+        "mpmath": "1.3.0"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib/tests/data/eeg_recording_samples.f64",
+      "byteLength": 256000,
+      "sha256": "0826df49c26ed25ec870d415c8adbc6bfee0bf14e959802514bbff34f556cc25",
+      "kind": "recording-samples",
+      "generator": "crates/dsplib/scripts/make_reference_recording.py",
+      "toolboxes": {
+        "numpy": "1.26.4",
+        "scipy": "1.17.1",
+        "pyEDFlib": "0.1.42"
+      },
+      "source": {
+        "dataset": "MNE testing data",
+        "url": "https://github.com/mne-tools/mne-testing-data/blob/33ef2a6f6345a1adf8764f8f63725f0ed9e4bb92/NihonKohden/DA00100E.EDF",
+        "sha256": "b55e6bf78fcdcd49c3e0e2cf9ed74f04218f2e5bfd532f6e2384700d2a0495ef",
+        "license": "CC0-1.0",
+        "license_url": "https://github.com/mne-tools/mne-testing-data/blob/master/NihonKohden/license.txt"
+      },
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "crates/dsplib/tests/data/preprocessing_reference.json",
+      "byteLength": 3491968,
+      "sha256": "620baa238b58247accd80cbf647482caca0b7d173622915acfff5a28e72930f1",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib/scripts/make_reference_preproc.py",
+      "toolboxes": {
+        "numpy": "1.26.4",
+        "scipy": "1.17.1",
+        "PyWavelets": "1.9.0",
+        "scikit-image": "0.26.0",
+        "meegkit": "0.2.0",
+        "mne": "1.11.0",
+        "MATLAB": "26.1.0.3312084 (R2026a) Update 4"
+      },
+      "source": {
+        "dataset": "MNE testing data",
+        "url": "https://github.com/mne-tools/mne-testing-data/blob/33ef2a6f6345a1adf8764f8f63725f0ed9e4bb92/NihonKohden/DA00100E.EDF",
+        "sha256": "b55e6bf78fcdcd49c3e0e2cf9ed74f04218f2e5bfd532f6e2384700d2a0495ef",
+        "license": "CC0-1.0",
+        "license_url": "https://github.com/mne-tools/mne-testing-data/blob/master/NihonKohden/license.txt"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-filter/tests/data/yulewalk_reference_matlab.json",
+      "byteLength": 3523,
+      "sha256": "9a9ee3b8dea4747acbde7b5d71106e605cffc999420e6c92da86908d700b1c5d",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-filter/scripts/make_reference_yulewalk.py",
+      "toolboxes": {
+        "MATLAB": "26.1.0.3312084 (R2026a) Update 4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/thomson_f_test_reference_nitime.json",
+      "byteLength": 73588,
+      "sha256": "8e40569a2b05e26fadb7547edf3797ccd1cf5f18f7cfaa9075b9e44a7ed0eed8",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_thomson_f_test.py",
+      "toolboxes": {
+        "nitime": "0.12.1",
+        "scipy": "1.18.1",
+        "numpy": "2.5.5"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/eegmmidb_signals.json",
+      "byteLength": 361149,
+      "sha256": "c8a42d9a3ec2b888b133227db85fbfdbe733efe06ce23144015015d66a4a2988",
+      "kind": "converted-upstream",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_eegmmidb.py",
+      "toolboxes": {
+        "numpy": "1.26.4",
+        "mne": "1.11.0"
+      },
+      "source": {
+        "dataset": "PhysioNet EEG Motor Movement/Imagery Dataset",
+        "version": "1.0.0",
+        "url": "https://physionet.org/files/eegmmidb/1.0.0/S001/S001R04.edf",
+        "sha256": "3d161f88e1c00632585287d2ce584c2bc0f08862438eb255ea8723e00fac693d"
+      },
+      "license": "ODC-By-1.0"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/harmonic_regression_reference_nitime.json",
+      "byteLength": 10961,
+      "sha256": "ee397e397f18f6d9d6b0cf412cf7d61af81163ba09acf98df48ca9266133c769",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_harmonic_regression.py",
+      "toolboxes": {
+        "nitime": "0.12.1",
+        "scipy": "1.18.1",
+        "numpy": "2.5.5"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-spectrum/tests/data/thomson_sinusoid_fit_reference.json",
+      "byteLength": 17495,
+      "sha256": "85183bd4a96d62ed0ad0eb2003dee71f55cc93f8755a1072bda335770255b444",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-spectrum/scripts/make_reference_thomson_sinusoid_fit.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-interpolate/tests/data/interpolation_reference.json",
+      "byteLength": 38931,
+      "sha256": "7b7d4459a52717fb7e1dc538100aed0680a30c827e70c4ff3971ccaf8a018586",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-interpolate/scripts/make_reference_interpolation.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-multirate/tests/data/upsample_downsample_reference_matlab.json",
+      "byteLength": 3707,
+      "sha256": "f953da7b76cc489961fd970e16447fb7a681e58f550fd3a4d0ecd05d9896b12c",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-multirate/scripts/make_reference_upsample_downsample.py",
+      "toolboxes": {
+        "MATLAB": "26.1.0.3312084 (R2026a) Update 4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-wavelets/tests/data/gabor_reference_pywt.json",
+      "byteLength": 1511,
+      "sha256": "1527849ae80b9beeee5f1f4ffaf4b72c8f0ff7b00f5537fa9e4e99e48559160d",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-wavelets/scripts/make_reference_gabor.py",
+      "toolboxes": {
+        "PyWavelets": "1.8.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-wavelets/tests/data/wavelet_properties_reference_pywt.json",
+      "byteLength": 21049,
+      "sha256": "4b3c23ce1eb0ecaf6a23a929b0f004281b8194061e5608ab3b5c156ff21a6f58",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-wavelets/scripts/make_reference_wavelet_properties.py",
+      "toolboxes": {
+        "PyWavelets": "1.8.0"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-time-frequency/tests/data/gabor_cwt_reference_numpy.json",
+      "byteLength": 40326,
+      "sha256": "6adb07ab3ad98f5810888f2d1afb94df31e4b9cef91956486909a5761966a5d6",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-time-frequency/scripts/make_reference_gabor_cwt.py",
+      "toolboxes": {
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/covariances_reference_pyriemann.json",
+      "byteLength": 174684,
+      "sha256": "5e3cdd6735bf1cd95e3aa28a7f7cefb7f7fd916859b5bcb0c7d94f9480688609",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_covariances.py",
+      "toolboxes": {
+        "pyriemann": "0.12",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/mean_riemann_reference_pyriemann.json",
+      "byteLength": 37379,
+      "sha256": "76cadda2561f4d45a1a22126b7d3d31fbb08b548c5158f455f833f1e795f7d1a",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_mean_riemann.py",
+      "toolboxes": {
+        "mne": "1.11.0",
+        "pyriemann": "0.12",
+        "numpy": "1.26.4"
+      },
+      "source": {
+        "dataset": "PhysioNet EEG Motor Movement/Imagery Dataset",
+        "version": "1.0.0",
+        "url": "https://physionet.org/files/eegmmidb/1.0.0/S001/S001R04.edf",
+        "sha256": "3d161f88e1c00632585287d2ce584c2bc0f08862438eb255ea8723e00fac693d"
+      },
+      "license": "ODC-By-1.0"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/mean_riemann_reference_scipy.json",
+      "byteLength": 5976,
+      "sha256": "18f626ba0ac7530c2ca7333a4f347bb3039d1f073294b106150ae59ebd7dd9e0",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_mean_riemann_closed_form.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/riemannian_reference_scipy.json",
+      "byteLength": 19973,
+      "sha256": "f9a071af13a3a092834a0a3fbfab0db881c675822c515efede46bd9fe8f7ac8d",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_riemannian.py",
+      "toolboxes": {
+        "scipy": "1.17.1",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/precision_matrix_reference_numpy.json",
+      "byteLength": 6770,
+      "sha256": "ca71f43b717cad705516e3a3d8e9c967bfa37cf0ac67be77bd43e8ad4f39f2a2",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_precision_matrix.py",
+      "toolboxes": {
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-stats/tests/data/graphical_lasso_reference_sklearn.json",
+      "byteLength": 139200,
+      "sha256": "d5238a0620fac18ae3cc800af558224a81cefe71dc27f9431a94b21fad80aabc",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-stats/scripts/make_reference_graphical_lasso.py",
+      "toolboxes": {
+        "scikit-learn": "1.8.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "crates/dsplib-decomposition/tests/data/zca_reference_mpmath.json",
+      "byteLength": 59239,
+      "sha256": "c112d0b2816029913d8964a5ff93bad800430b8e7651d3f2a9311e24f1024fff",
+      "kind": "generated-reference",
+      "generator": "crates/dsplib-decomposition/scripts/make_reference_zca.py",
+      "toolboxes": {
+        "mpmath": "1.3.0",
+        "numpy": "1.26.4"
+      },
+      "license": "AGPL-3.0-or-later"
+    }
+  ]
+}

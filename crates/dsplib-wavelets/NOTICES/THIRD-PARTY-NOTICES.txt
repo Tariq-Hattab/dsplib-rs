@@ -1,0 +1,40 @@
+dsplib-wavelets third-party notices
+===================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. PyWavelets 1.9.0
+-------------------
+
+Files, ported: src/discrete/biorthogonal.rs,
+src/discrete/coiflet.rs,
+src/discrete/daubechies.rs,
+src/discrete/meyer.rs,
+src/discrete/symlet.rs and
+src/continuous/gaussian_derivative.rs
+Files, reproduced: src/discrete/dwt_wavelet.rs (`Wavelet` and `dwt_max_level`),
+src/continuous/shannon.rs and src/continuous/b_spline.rs (the Shannon and
+frequency B-spline definitions), src/continuous/sampled.rs and
+src/continuous/gaussian_derivative.rs (the wavelets of `cwt`), src/catalog.rs
+(the names and properties of the wavelets)
+Source: https://github.com/PyWavelets/pywt
+License: MIT
+Changes: The files in src/discrete/ hold filters that
+scripts/make_dwt_filters.py copied.
+They are the decomposition low-pass filters of the Daubechies, symlet and
+coiflet wavelets, and all four filters of the biorthogonal, reverse biorthogonal
+and discrete Meyer wavelets. The Gaussian coefficients follow Holger Nahrstaedt's
+code in pywt/_extensions/c/cwt.template.c. The other routines reproduce
+PyWavelets' results.
+Notices: NOTICES/LICENSE-PyWavelets.txt
+
+2. MNE-Python 1.11
+------------------
+
+Files: src/continuous/morlet.rs (`morlet`)
+Source: https://github.com/mne-tools/mne-python
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match MNE-Python's results.
+Notices: NOTICES/LICENSE-MNE-Python.txt

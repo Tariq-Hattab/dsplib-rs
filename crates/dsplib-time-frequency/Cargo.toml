@@ -1,0 +1,51 @@
+[package]
+name = "dsplib-time-frequency"
+version = "0.5.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Short-time Fourier and wavelet transforms and the analytic signal"
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+categories.workspace = true
+keywords = ["dsp", "time-frequency", "stft", "wavelets", "hilbert"]
+
+[dependencies]
+dsplib-core.workspace = true
+dsplib-filter.workspace = true
+dsplib-stats.workspace = true
+dsplib-tapers.workspace = true
+dsplib-utils.workspace = true
+dsplib-wavelets.workspace = true
+num-complex.workspace = true
+rayon.workspace = true
+realfft.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, optional = true }
+arrow-array = { workspace = true, optional = true }
+arrow-ipc = { workspace = true, optional = true }
+arrow-schema = { workspace = true, optional = true }
+cudarc = { workspace = true, optional = true }
+schemars = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+
+[features]
+arrow = ["dep:arrow-array", "dep:arrow-ipc", "dep:arrow-schema", "dep:serde_json", "dep:sha2"]
+cuda = ["dep:cudarc", "dsplib-core/cuda"]
+opencl = []
+schemars = ["dep:schemars", "dsplib-core/schemars", "dsplib-filter/schemars", "dsplib-stats/schemars", "dsplib-tapers/schemars", "dsplib-utils/schemars", "dsplib-wavelets/schemars"]
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[build-dependencies]
+cc.workspace = true
+sha2.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }
+
+[lints]
+workspace = true

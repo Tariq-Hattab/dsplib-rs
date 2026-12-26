@@ -1,0 +1,26 @@
+dsplib third-party notices
+==========================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+The dependencies use the GPL text in NOTICES/LICENSE-GPL-3.0-or-later.txt.
+
+The default build uses GPL-3.0-or-later code from FieldTrip in dsplib-filter,
+clean_rawdata in dsplib-stats and libleidenalg in dsplib-graph-cluster.
+The component crates list the affected files and license terms in their notices.
+
+The least-squares solver in dsplib-stats includes code derived from MINPACK.
+This product includes software developed by the University of Chicago, as Operator of Argonne National Laboratory.
+
+1. EEG recording of mne-testing-data
+------------------------------------
+
+Files: tests/data/eeg_recording_samples.f64 (the first 1000 samples of 32
+channels), tests/data/preprocessing_reference.json (results of processing them)
+Source: https://github.com/mne-tools/mne-testing-data, file
+NihonKohden/DA00100E.EDF, SHA-256
+b55e6bf78fcdcd49c3e0e2cf9ed74f04218f2e5bfd532f6e2384700d2a0495ef
+License: CC0, as NihonKohden/license.txt states
+Changes: The files hold samples of the recording or results computed from them.
+Notices: LICENSES/CC0-1.0.txt

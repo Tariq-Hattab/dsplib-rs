@@ -1,0 +1,80 @@
+[package]
+name = "dsplib"
+version = "0.8.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+description = "Digital signal processing, state estimation, source separation and graph clustering"
+license = "AGPL-3.0-or-later AND GPL-3.0-or-later"
+repository.workspace = true
+publish.workspace = true
+categories.workspace = true
+keywords = ["dsp", "signal-processing", "filters", "wavelets", "spectral-analysis"]
+
+[dependencies]
+dsplib-core.workspace = true
+dsplib-filter.workspace = true
+dsplib-interpolate.workspace = true
+dsplib-stats.workspace = true
+dsplib-tapers.workspace = true
+dsplib-time-frequency.workspace = true
+dsplib-utils.workspace = true
+dsplib-wavelets.workspace = true
+dsplib-decomposition = { workspace = true, optional = true }
+dsplib-multirate = { workspace = true, optional = true }
+dsplib-spectrum = { workspace = true, optional = true }
+dsplib-state-space = { workspace = true, optional = true }
+dsplib-graph-cluster = { workspace = true, optional = true }
+cudarc = { workspace = true, optional = true }
+
+[features]
+default = ["filter", "resample", "time-frequency", "spectrum", "decomposition", "state-space", "graph-cluster"]
+filter = []
+resample = ["filter", "dep:dsplib-multirate"]
+time-frequency = []
+spectrum = ["time-frequency", "dep:dsplib-spectrum"]
+decomposition = ["dep:dsplib-decomposition"]
+state-space = ["dep:dsplib-state-space"]
+graph-cluster = ["dep:dsplib-graph-cluster"]
+infomap = ["graph-cluster", "dsplib-graph-cluster/infomap"]
+libleidenalg = ["graph-cluster", "dsplib-graph-cluster/libleidenalg"]
+arpack = ["decomposition", "dsplib-decomposition/arpack"]
+minpack = ["dsplib-stats/minpack"]
+arrow = ["dsplib-time-frequency/arrow"]
+cuda = ["dep:cudarc", "dsplib-stats/cuda", "dsplib-time-frequency/cuda"]
+opencl = ["dsplib-time-frequency/opencl"]
+schemars = [
+    "dsplib-core/schemars",
+    "dsplib-utils/schemars",
+    "dsplib-stats/schemars",
+    "dsplib-tapers/schemars",
+    "dsplib-interpolate/schemars",
+    "dsplib-filter/schemars",
+    "dsplib-wavelets/schemars",
+    "dsplib-time-frequency/schemars",
+    "dsplib-multirate?/schemars",
+    "dsplib-spectrum?/schemars",
+    "dsplib-decomposition?/schemars",
+    "dsplib-state-space?/schemars",
+    "dsplib-graph-cluster?/schemars",
+]
+
+[dev-dependencies]
+criterion.workspace = true
+faer.workspace = true
+num-complex.workspace = true
+rayon.workspace = true
+realfft.workspace = true
+rustfft.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+
+[[bench]]
+name = "kernels"
+harness = false
+required-features = ["resample", "spectrum"]
+
+[lints]
+workspace = true

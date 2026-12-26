@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: 2026 Tariq Hattab
+# SPDX-FileContributor: Tariq Hattab
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+set -eu
+exec sh .github/hooks/python.sh .github/scripts/prose_lint.py commit-msg "$1"

@@ -1,0 +1,28 @@
+dsplib-tapers third-party notices
+=================================
+
+Parts of this crate are ported from, or reproduce the results of, the
+projects below. Each entry names the files concerned, the source, the
+license and the change made. Paths on each Notices line start at the project root.
+
+1. SciPy 1.17.1
+---------------
+
+Files, ported: src/window.rs, src/shapes.rs, src/gaussian.rs, src/kaiser.rs,
+src/cosine_sums.rs, src/sidelobe_level.rs and `slepian` in src/dpss/norm.rs (the
+window shapes of `scipy.signal.windows`)
+Files, reproduced: src/dpss/sequences.rs and src/dpss/norm.rs (`dpss`)
+Source: https://github.com/scipy/scipy
+License: BSD-3-Clause
+Changes: The Rust files in the first list are ports that keep SciPy's operation
+order. In the second list, algorithms reproduced in Rust to match SciPy's results.
+Notices: NOTICES/LICENSE-SciPy.txt
+
+2. nitime 0.12.1
+----------------
+
+Files: src/dpss/interp.rs (`dpss_windows` with `interp_from` and `interp_kind`)
+Source: https://github.com/nipy/nitime
+License: BSD-3-Clause
+Changes: Algorithms reproduced in Rust to match nitime's results.
+Notices: NOTICES/LICENSE-nitime.txt

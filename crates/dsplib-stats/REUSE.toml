@@ -1,0 +1,32 @@
+version = 1
+
+[[annotations]]
+path = [
+    "Cargo.toml",
+    "NOTICES/THIRD-PARTY-NOTICES.txt",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/*.md",
+    "tests/data/correlation_reference_numpy.json",
+    "tests/data/covariances_reference_pyriemann.json",
+    "tests/data/graphical_lasso_reference_sklearn.json",
+    "tests/data/least_squares_reference_scipy.json",
+    "tests/data/mean_riemann_reference_scipy.json",
+    "tests/data/precision_matrix_reference_numpy.json",
+    "tests/data/quantile_reference_numpy.json",
+    "tests/data/rank_correlation_reference_scipy.json",
+    "tests/data/riemannian_reference_scipy.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Tariq Hattab"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# PhysioNet EEG Motor Movement/Imagery Dataset, doi:10.13026/C28G6P.
+
+[[annotations]]
+path = [
+    "tests/data/mean_riemann_reference_pyriemann.json",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2009 Gerwin Schalk"
+SPDX-License-Identifier = "ODC-By-1.0"
