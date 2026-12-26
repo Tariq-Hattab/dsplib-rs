@@ -12,14 +12,16 @@ License:
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import mock_open, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
 with patch.object(sys, "path", [str(ROOT / ".github/scripts"), *sys.path]):
     import check_staged
+    import pr_checks
     from changes import GRAPH, ci_jobs, select
     from check_staged import check_versions, use_workspace_toolchain
 
@@ -39,6 +41,97 @@ def changes(before, after):
     return select(paths, DEPS, before.__getitem__, after.__getitem__)
 
 
+class PullRequestChecks(unittest.TestCase):
+    def setUp(self):
+        self.commit = "a" * 64
+        self.tree = "b" * 64
+        self.pr = {
+            "number": 7,
+            "merged_at": "2026-12-26T12:00:00Z",
+            "merge_commit_sha": self.commit,
+            "base": {"ref": "main"},
+            "head": {"sha": "c" * 64},
+        }
+        self.run_info = {
+            "id": 23,
+            "event": "pull_request",
+            "path": ".github/workflows/validate.yml",
+            "head_sha": self.pr["head"]["sha"],
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 2,
+        }
+        self.record = {"name": f"pr-7-tree-{self.tree}-1", "expired": False}
+        self.records = {"artifacts": [self.record], "total_count": 1}
+
+    def lookup(self, tree=None):
+        responses = {
+            f"commits/{self.commit}/pulls": [self.pr],
+            "actions/workflows/validate.yml/runs?event=pull_request&head_sha="
+            + self.pr["head"]["sha"]
+            + "&per_page=1": {"workflow_runs": [self.run_info]},
+            "actions/runs/23/artifacts": self.records,
+        }
+        with patch.object(pr_checks, "api", side_effect=responses.__getitem__):
+            return pr_checks.matching_run(self.commit, tree or self.tree)
+
+    def test_success_after_retry_uses_original_tree(self):
+        self.assertEqual(self.lookup(), 23)
+        self.assertIsNone(self.lookup(self.pr["head"]["sha"]))
+        self.assertIsNone(self.lookup("b" * 40))
+
+    def test_full_rerun_must_agree_with_the_original_tree(self):
+        self.records["total_count"] = 2
+        self.assertIsNone(self.lookup())
+        second = {"name": f"pr-7-tree-{self.tree}-2", "expired": False}
+        self.records["artifacts"].append(second)
+        self.assertEqual(self.lookup(), 23)
+        second["name"] = f"pr-7-tree-{self.commit}-2"
+        self.assertIsNone(self.lookup())
+
+    def test_wrong_merge_or_run(self):
+        for obj, key, value in (
+            (self.pr, "merged_at", None),
+            (self.pr, "merge_commit_sha", "d" * 64),
+            (self.pr["base"], "ref", "other"),
+            (self.pr, "number", 8),
+            (self.run_info, "event", "push"),
+            (self.run_info, "path", ".github/workflows/gpu.yml"),
+            (self.run_info, "head_sha", self.commit),
+            (self.run_info, "conclusion", "failure"),
+            (self.run_info, "conclusion", "cancelled"),
+            (self.run_info, "status", "in_progress"),
+            (self.record, "expired", True),
+            (self.record, "name", None),
+        ):
+            with self.subTest(key=key, value=value), patch.dict(obj, {key: value}):
+                self.assertIsNone(self.lookup())
+
+    def test_missing_evidence_runs_checks(self):
+        for responses in (
+            [[]],
+            [[self.pr], {"workflow_runs": []}],
+            [
+                [self.pr],
+                {"workflow_runs": [self.run_info]},
+                {"artifacts": [], "total_count": 0},
+            ],
+            [subprocess.TimeoutExpired("gh", 15)],
+            [subprocess.CalledProcessError(403, "gh")],
+            [{}],
+            [[{}]],
+        ):
+            with (
+                patch.object(pr_checks, "api", side_effect=responses),
+                patch.dict(os.environ, GITHUB_SHA=self.commit),
+                patch.object(subprocess, "check_output", return_value=self.tree),
+                patch("builtins.open", mock_open()) as output,
+                patch("builtins.print"),
+            ):
+                pr_checks.main()
+                output.assert_not_called()
+
+
 class CheckSelection(unittest.TestCase):
     def assert_no_suite(self, checks):
         for key in ("tests", "benches"):
@@ -51,6 +144,20 @@ class CheckSelection(unittest.TestCase):
             self.assert_no_suite(plan)
             self.assertEqual(plan["docs"], [])
             self.assertIn("links", plan["tasks"])
+
+    def test_pull_request_reuse_files(self):
+        plan = changes(
+            {},
+            {
+                ".github/workflows/validate.yml": "",
+                ".github/scripts/pr_checks.py": "",
+                "scripts/test_changes.py": "",
+                "docs/testing.md": "",
+                "docs/releases.md": "",
+            },
+        )
+        self.assertEqual(ci_jobs(plan), ([], []))
+        self.assertEqual(set(plan["tasks"]), {"links", "python", "workflows"})
 
     def test_embedded_documentation(self):
         plan = changes({}, {"crates/dsplib-filter/docs/apply.md": "Guide"})

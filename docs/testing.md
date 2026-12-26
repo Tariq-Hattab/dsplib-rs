@@ -119,8 +119,11 @@ and ranks with NumPy and SciPy.
 The pre-commit hook and [CI](../.github/workflows/validate.yml) select
 checks from the [changed files](../.github/scripts/changes.py).
 For a partial commit the hook prints the path of the staged copy it keeps.
-CI checks pull requests and pushes to `main`. The first push and manual runs
-check the whole workspace.
+Pushing another commit to a pull request cancels its previous CI run.
+CI records the Git tree it tests on each pull request to `main`. After a merge,
+CI reuses the latest run only if it passed and its tree matches the merged files.
+If the run failed or the record is missing, CI checks the push.
+The first push and manual runs check the whole workspace.
 
 The hook saves successful checks in `dsplib-checks.sqlite3` under the Git
 directory. A retry reuses a result when the command, tools and staged inputs

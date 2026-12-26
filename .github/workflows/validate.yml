@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
   CARGO_PROFILE_DEV_DEBUG: "0"
@@ -23,19 +27,34 @@ jobs:
     name: Changed files
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
     outputs:
-      plan: ${{ steps.checks.outputs.plan }}
-      clippy: ${{ steps.checks.outputs.clippy }}
-      jobs: ${{ steps.checks.outputs.jobs }}
+      reused: ${{ steps.reuse.outputs.reused }}
+      plan: ${{ steps.reuse.outputs.reused == 'true' && '{"tasks":[]}' || steps.checks.outputs.plan }}
+      clippy: ${{ steps.reuse.outputs.reused == 'true' && '[]' || steps.checks.outputs.clippy }}
+      jobs: ${{ steps.reuse.outputs.reused == 'true' && '[]' || steps.checks.outputs.jobs }}
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           fetch-depth: 0
           persist-credentials: false
           clean: false
+      - name: Check for a matching pull request run
+        id: reuse
+        if: >-
+          github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          !github.event.created && !github.event.forced
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/pr_checks.py
       - id: checks
+        if: steps.reuse.outputs.reused != 'true'
         run: python3 .github/scripts/changes.py
       - name: Check whitespace and commit messages
+        if: steps.reuse.outputs.reused != 'true'
         run: |
           if git rev-parse --quiet --verify "$BASE_SHA^{commit}" >/dev/null && [ -n "$BASE_SHA" ]; then
             git diff --check "$BASE_SHA" HEAD
@@ -43,9 +62,25 @@ jobs:
             git diff --check "$(git hash-object -t tree --stdin </dev/null)" HEAD
           fi
           python3 .github/scripts/prose_lint.py commits
+      - name: Record the pull request merge tree
+        id: tree
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          echo "tree=$tree" >> "$GITHUB_OUTPUT"
+          echo "$tree" > "$RUNNER_TEMP/ci-tree.txt"
+      - name: Save the tested tree
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.tree.outcome == 'success'
+        with:
+          name: pr-${{ github.event.number }}-tree-${{ steps.tree.outputs.tree }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-tree.txt
+          if-no-files-found: error
 
   secrets:
     name: Gitleaks
+    needs: changes
+    if: needs.changes.outputs.reused != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -69,6 +104,7 @@ jobs:
   quality:
     name: Formatting and lint
     needs: changes
+    if: needs.changes.outputs.reused != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -240,7 +276,9 @@ jobs:
     needs: [changes, secrets, quality, dependencies, clippy, rust]
     if: >-
       github.event_name == 'push' && !cancelled() && !failure() &&
-      github.ref == 'refs/heads/main'
+      github.ref == 'refs/heads/main' && needs.changes.result == 'success' &&
+      (needs.changes.outputs.reused == 'true' ||
+       (needs.secrets.result == 'success' && needs.quality.result == 'success'))
     permissions:
       contents: write
       issues: write
