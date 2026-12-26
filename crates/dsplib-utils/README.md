@@ -1,5 +1,8 @@
 # dsplib-utils
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-utils.svg)](https://crates.io/crates/dsplib-utils)
+[![docs.rs](https://docs.rs/dsplib-utils/badge.svg)](https://docs.rs/dsplib-utils/latest/dsplib_utils/)
+
 General utilities for signal processing.
 
 [Get started with dsplib-utils](docs/getting-started.md)

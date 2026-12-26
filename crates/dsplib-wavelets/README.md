@@ -1,5 +1,8 @@
 # dsplib-wavelets
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-wavelets.svg)](https://crates.io/crates/dsplib-wavelets)
+[![docs.rs](https://docs.rs/dsplib-wavelets/badge.svg)](https://docs.rs/dsplib-wavelets/latest/dsplib_wavelets/)
+
 Wavelet families, filter coefficients and sampled wavelets.
 
 [Get started with dsplib-wavelets](docs/getting-started.md)

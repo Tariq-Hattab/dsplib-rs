@@ -19,6 +19,8 @@ jobs:
     name: Release Please
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      drafts: ${{ steps.drafts.outputs.releases }}
     steps:
       - name: Check the tip of main
         id: branch
@@ -28,7 +30,39 @@ jobs:
           tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
           echo "tip=$tip" >> "$GITHUB_OUTPUT"
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        id: release
         if: steps.branch.outputs.tip == github.sha
         with:
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
+      - name: Select new drafts
+        id: drafts
+        if: steps.release.outputs.releases_created == 'true'
+        env:
+          RELEASES: ${{ toJSON(steps.release.outputs) }}
+        run: |
+          drafts=$(jq -ce '(.paths_released | fromjson) as $paths |
+            . as $out | reduce $paths[] as $p ({}; .[$p] = ($out[$p + "--id"] | tonumber))' <<< "$RELEASES")
+          echo "releases=$drafts" >> "$GITHUB_OUTPUT"
+
+  packages:
+    name: Crate packages
+    needs: release-please
+    if: needs.release-please.outputs.drafts != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      RELEASE_DRAFTS: ${{ needs.release-please.outputs.drafts }}
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Package updated crates
+        run: python3 .github/scripts/release_assets.py package
+      - name: Attach packages and publish GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/release_assets.py publish

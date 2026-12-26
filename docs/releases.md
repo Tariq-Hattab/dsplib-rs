@@ -28,9 +28,13 @@ run, CI goes straight to Release Please. Otherwise, it checks the push first.
 A version bump and changelog update run the metadata and text checks.
 Any code in the same change gets its usual tests.
 
-After the pull request merges, Release Please creates a Git tag and GitHub
-release for each updated crate. Tags include the crate name, as in
-`dsplib-filter-v0.8.1`.
+After the pull request merges, Release Please drafts a GitHub release for
+each updated crate. The workflow attaches the Cargo package (`.crate`) and
+its checksum (`.sha256`). It verifies both files before publishing the
+releases. Tags include the crate name, as in `dsplib-filter-v0.8.1`.
+
+Download the `.crate` file for a single crate. GitHub's source archives
+contain the entire workspace.
 
 ## Publishing to crates.io
 

@@ -18,11 +18,11 @@ fn floats(value: &Value) -> Vec<f64> {
 }
 
 /// The input of the reference script: small integers over 64, scaled by powers of two.
-fn data(n_samples: usize, n_features: usize, salt: usize) -> Vec<f64> {
+fn data(n_samples: usize, n_features: usize, offset: usize) -> Vec<f64> {
     let mut values = Vec::with_capacity(n_samples * n_features);
     for i in 0..n_samples {
         for j in 0..n_features {
-            let mixed = (i * 131 + j * 71 + ((i * j) % 97) * 17 + (i * i) % 89 * 5 + salt) % 257;
+            let mixed = (i * 131 + j * 71 + ((i * j) % 97) * 17 + (i * i) % 89 * 5 + offset) % 257;
             let scale = 0.5_f64.powi((j / 8) as i32);
             values.push((mixed as f64 - 128.0) / 64.0 * scale);
         }

@@ -1,5 +1,8 @@
 # dsplib-interpolate
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-interpolate.svg)](https://crates.io/crates/dsplib-interpolate)
+[![docs.rs](https://docs.rs/dsplib-interpolate/badge.svg)](https://docs.rs/dsplib-interpolate/latest/dsplib_interpolate/)
+
 Interpolation of evenly and unevenly spaced samples.
 
 [Get started with dsplib-interpolate](docs/getting-started.md)

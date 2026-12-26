@@ -1,5 +1,8 @@
 # dsplib-multirate
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-multirate.svg)](https://crates.io/crates/dsplib-multirate)
+[![docs.rs](https://docs.rs/dsplib-multirate/badge.svg)](https://docs.rs/dsplib-multirate/latest/dsplib_multirate/)
+
 Resampling, decimation and changes in sampling rate.
 
 [Get started with dsplib-multirate](docs/getting-started.md)

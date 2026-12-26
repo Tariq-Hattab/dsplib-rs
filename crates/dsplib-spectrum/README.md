@@ -1,5 +1,8 @@
 # dsplib-spectrum
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-spectrum.svg)](https://crates.io/crates/dsplib-spectrum)
+[![docs.rs](https://docs.rs/dsplib-spectrum/badge.svg)](https://docs.rs/dsplib-spectrum/latest/dsplib_spectrum/)
+
 Power spectra, coherence, peak detection and spectral models.
 
 [Get started with dsplib-spectrum](docs/getting-started.md)

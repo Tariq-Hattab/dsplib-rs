@@ -1,5 +1,8 @@
 # dsplib-graph-cluster
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-graph-cluster.svg)](https://crates.io/crates/dsplib-graph-cluster)
+[![docs.rs](https://docs.rs/dsplib-graph-cluster/badge.svg)](https://docs.rs/dsplib-graph-cluster/latest/dsplib_graph_cluster/)
+
 Community detection and block models for undirected graphs.
 
 [Get started with dsplib-graph-cluster](docs/getting-started.md)

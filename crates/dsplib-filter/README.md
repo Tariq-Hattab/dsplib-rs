@@ -1,5 +1,8 @@
 # dsplib-filter
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-filter.svg)](https://crates.io/crates/dsplib-filter)
+[![docs.rs](https://docs.rs/dsplib-filter/badge.svg)](https://docs.rs/dsplib-filter/latest/dsplib_filter/)
+
 Digital filter design, filtering, smoothing and trend removal.
 
 [Get started with dsplib-filter](docs/getting-started.md)

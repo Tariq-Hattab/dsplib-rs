@@ -17,14 +17,14 @@ fn floats(value: &Value) -> Vec<f64> {
         .collect()
 }
 
-/// The input of the reference script: small integers over 64, some set to zero, plus an offset.
-fn data(n_samples: usize, n_features: usize, salt: usize, offset: f64) -> Vec<f64> {
+/// The input of the reference script: small integers over 64, some set to zero, plus a baseline.
+fn data(n_samples: usize, n_features: usize, offset: usize, baseline: f64) -> Vec<f64> {
     let mut values = Vec::with_capacity(n_samples * n_features);
     for i in 0..n_samples {
         for j in 0..n_features {
-            let mixed = (i * 131 + j * 71 + ((i * j) % 97) * 17 + (i * i) % 89 * 5 + salt) % 257;
+            let mixed = (i * 131 + j * 71 + ((i * j) % 97) * 17 + (i * i) % 89 * 5 + offset) % 257;
             let kept = if mixed.is_multiple_of(5) { 0 } else { mixed };
-            values.push(kept as f64 / 64.0 + offset);
+            values.push(kept as f64 / 64.0 + baseline);
         }
     }
     values
@@ -66,8 +66,8 @@ fn reference() -> Value {
 struct Shape {
     n_samples: usize,
     n_features: usize,
-    salt: usize,
-    offset: f64,
+    offset: usize,
+    baseline: f64,
 }
 
 fn shape(reference: &Value, name: &str) -> Shape {
@@ -76,8 +76,8 @@ fn shape(reference: &Value, name: &str) -> Shape {
     Shape {
         n_samples: size(0),
         n_features: size(1),
-        salt: size(2),
-        offset: sizes[3].as_f64().unwrap(),
+        offset: size(2),
+        baseline: sizes[3].as_f64().unwrap(),
     }
 }
 
@@ -144,14 +144,19 @@ fn fits_and_transforms_match_reference() {
     for case in cases {
         let name = case["shape"].as_str().unwrap();
         let shape = shape(&reference, name);
-        let x = data(shape.n_samples, shape.n_features, shape.salt, shape.offset);
+        let x = data(
+            shape.n_samples,
+            shape.n_features,
+            shape.offset,
+            shape.baseline,
+        );
         let options = options(&case["arguments"], &shape);
         let what = format!("{name} {}", case["arguments"]);
         let (model, w) =
             Nmf::fit_transform(&x, shape.n_samples, shape.n_features, &options).unwrap();
         assert_eq!(model.n_components, case["n_components"], "{what}");
         assert_eq!(model.n_iter, case["n_iter"], "{what}");
-        let fresh = data(5, shape.n_features, shape.salt + 1, shape.offset);
+        let fresh = data(5, shape.n_features, shape.offset + 1, shape.baseline);
         let transformed = model.transform(&fresh).unwrap();
         let mut check = |ours: &[f64], key: &str| {
             let error = worst(ours, &floats(&case[key]));

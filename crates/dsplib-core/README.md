@@ -1,5 +1,8 @@
 # dsplib-core
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-core.svg)](https://crates.io/crates/dsplib-core)
+[![docs.rs](https://docs.rs/dsplib-core/badge.svg)](https://docs.rs/dsplib-core/latest/dsplib_core/)
+
 Sample layouts, windowed reads and limits on parallel work.
 
 [Get started with dsplib-core](docs/getting-started.md)
