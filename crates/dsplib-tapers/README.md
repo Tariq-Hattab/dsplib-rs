@@ -1,5 +1,8 @@
 # dsplib-tapers
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-tapers.svg)](https://crates.io/crates/dsplib-tapers)
+[![docs.rs](https://docs.rs/dsplib-tapers/badge.svg)](https://docs.rs/dsplib-tapers/latest/dsplib_tapers/)
+
 Window functions and Slepian tapers for filtering and spectral estimation.
 
 [Get started with dsplib-tapers](docs/getting-started.md)

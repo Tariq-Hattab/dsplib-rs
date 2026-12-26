@@ -1,5 +1,8 @@
 # dsplib-decomposition
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-decomposition.svg)](https://crates.io/crates/dsplib-decomposition)
+[![docs.rs](https://docs.rs/dsplib-decomposition/badge.svg)](https://docs.rs/dsplib-decomposition/latest/dsplib_decomposition/)
+
 Dimension reduction, whitening and source separation for multichannel signals.
 
 [Get started with dsplib-decomposition](docs/getting-started.md)

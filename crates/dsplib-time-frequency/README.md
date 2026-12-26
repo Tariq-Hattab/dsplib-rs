@@ -1,5 +1,8 @@
 # dsplib-time-frequency
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-time-frequency.svg)](https://crates.io/crates/dsplib-time-frequency)
+[![docs.rs](https://docs.rs/dsplib-time-frequency/badge.svg)](https://docs.rs/dsplib-time-frequency/latest/dsplib_time_frequency/)
+
 Time-frequency analysis, wavelet transforms and analytic signals.
 
 [Get started with dsplib-time-frequency](docs/getting-started.md)

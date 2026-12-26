@@ -1,5 +1,8 @@
 # dsplib-stats
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-stats.svg)](https://crates.io/crates/dsplib-stats)
+[![docs.rs](https://docs.rs/dsplib-stats/badge.svg)](https://docs.rs/dsplib-stats/latest/dsplib_stats/)
+
 Descriptive statistics, probability distributions, covariance, correlation and regression.
 
 [Get started with dsplib-stats](docs/getting-started.md)

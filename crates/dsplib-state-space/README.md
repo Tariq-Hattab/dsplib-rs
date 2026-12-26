@@ -1,5 +1,8 @@
 # dsplib-state-space
 
+[![crates.io](https://img.shields.io/crates/v/dsplib-state-space.svg)](https://crates.io/crates/dsplib-state-space)
+[![docs.rs](https://docs.rs/dsplib-state-space/badge.svg)](https://docs.rs/dsplib-state-space/latest/dsplib_state_space/)
+
 Kalman filtering, smoothing and regression with time-varying coefficients.
 
 [Get started with dsplib-state-space](docs/getting-started.md)

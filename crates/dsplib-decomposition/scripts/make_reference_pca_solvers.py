@@ -29,14 +29,14 @@ sys.path.insert(
 from reference_json import write_reference
 
 
-def data(n_samples, n_features, salt):
+def data(n_samples, n_features, offset):
     """Integers below 257 over 64, each column scaled by a power of two."""
     i = np.arange(n_samples, dtype=np.int64)[:, None]
     j = np.arange(n_features, dtype=np.int64)[None, :]
     plane = i * 131 + j * 71
     products = ((i * j) % 97) * 17
     squares = ((i * i) % 89) * 5
-    mixed = (plane + products + squares + salt) % 257
+    mixed = (plane + products + squares + offset) % 257
     scale = 2.0 ** -(j // 8).astype(float)
     return (mixed - 128) / 64.0 * scale
 
@@ -45,8 +45,8 @@ SHAPES = {"tall": (120, 40, 3), "wide": (40, 90, 11), "big": (510, 60, 29)}
 
 
 def fit(shape, **kwargs):
-    n_samples, n_features, salt = SHAPES[shape]
-    x = data(n_samples, n_features, salt)
+    n_samples, n_features, offset = SHAPES[shape]
+    x = data(n_samples, n_features, offset)
     model = PCA(**kwargs).fit(x)
     return {
         "shape": shape,

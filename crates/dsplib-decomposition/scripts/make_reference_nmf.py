@@ -31,15 +31,15 @@ sys.path.insert(
 from reference_json import write_reference
 
 
-def data(n_samples, n_features, salt, offset):
-    """Integers below 257 over 64 plus an offset. Offset zero leaves zeros in."""
+def data(n_samples, n_features, offset, baseline):
+    """Integers below 257 over 64 plus a baseline. A zero baseline preserves zeros."""
     i = np.arange(n_samples, dtype=np.int64)[:, None]
     j = np.arange(n_features, dtype=np.int64)[None, :]
     plane = i * 131 + j * 71
     products = ((i * j) % 97) * 17
     squares = ((i * i) % 89) * 5
-    mixed = (plane + products + squares + salt) % 257
-    return np.where(mixed % 5 == 0, 0, mixed) / 64.0 + offset
+    mixed = (plane + products + squares + offset) % 257
+    return np.where(mixed % 5 == 0, 0, mixed) / 64.0 + baseline
 
 
 SHAPES = {
@@ -50,14 +50,14 @@ SHAPES = {
 
 
 def fit(shape, w0=None, h0=None, **kwargs):
-    n_samples, n_features, salt, offset = SHAPES[shape]
-    x = data(n_samples, n_features, salt, offset)
+    n_samples, n_features, offset, baseline = SHAPES[shape]
+    x = data(n_samples, n_features, offset, baseline)
     model = NMF(**kwargs)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ConvergenceWarning)
         warnings.simplefilter("ignore", UserWarning)
         w = model.fit_transform(x, W=w0, H=h0)
-        fresh = data(5, n_features, salt + 1, offset)
+        fresh = data(5, n_features, offset + 1, baseline)
         transformed = model.transform(fresh)
     return {
         "shape": shape,

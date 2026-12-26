@@ -1,5 +1,8 @@
 # dsplib
 
+[![crates.io](https://img.shields.io/crates/v/dsplib.svg)](https://crates.io/crates/dsplib)
+[![docs.rs](https://docs.rs/dsplib/badge.svg)](https://docs.rs/dsplib/latest/dsplib/)
+
 A Rust library containing digital signal processing (DSP) primitives.
 
 [Get started with dsplib](docs/getting-started.md)
@@ -8,21 +11,21 @@ A Rust library containing digital signal processing (DSP) primitives.
 
 `dsplib` includes several crates, listed in the table below.
 
-| Crate | Content | Examples  |
-| --- | --- | --- |
-| [dsplib-filter](../dsplib-filter) | Filter design, filtering, smoothing, removal of outliers and trends | [Smooth an impulse](docs/filter.md), [Remove a piecewise trend](docs/detrend.md) |
-| [dsplib-multirate](../dsplib-multirate) | Resampling and decimation | [Plan a rate change](docs/resample.md) |
-| [dsplib-spectrum](../dsplib-spectrum) | Power spectra, coherence, band power, spectral peaks and models | [Read frequency bins](docs/spectrum.md) |
-| [dsplib-time-frequency](../dsplib-time-frequency) | Short-time Fourier, wavelet, multitaper and Hilbert transforms | [Measure amplitude](docs/time-frequency.md), [Keep the coarse signal](docs/dwt.md) |
-| [dsplib-decomposition](../dsplib-decomposition) | PCA, ICA, CCA, denoising source separation and NMF | [Compare channels](docs/decomposition.md) |
-| [dsplib-state-space](../dsplib-state-space) | Kalman filters and smoothers | [Update a state estimate](docs/state-space.md) |
-| [dsplib-graph-cluster](../dsplib-graph-cluster) | Leiden clustering, a block model and optional Infomap | [Find communities](docs/graph-cluster.md) |
-| [dsplib-stats](../dsplib-stats) | Robust statistics, covariance, correlation, regression and nonlinear least squares | [Select correlated pairs](docs/correlation.md) |
-| [dsplib-wavelets](../dsplib-wavelets) | Wavelets with properties | [Inspect a wavelet](docs/wavelets.md) |
-| [dsplib-tapers](../dsplib-tapers) | Windows and Slepian tapers | [Choose the window endpoints](docs/tapers.md) |
-| [dsplib-interpolate](../dsplib-interpolate) | Interpolation between samples | [Interpolate between samples](docs/interpolate.md) |
-| [dsplib-utils](../dsplib-utils) | Linear algebra, integration and random numbers | [Integrate a signal](docs/utils.md) |
-| [dsplib-core](../dsplib-core) | Sample layouts, windowed reads, worker and memory limits | [Read a channel window](docs/stream.md), [Limit parallel work](docs/execution.md) |
+| Crate | Content | Examples | API |
+| --- | --- | --- | --- |
+| [dsplib-filter](../dsplib-filter) | Filter design, filtering, smoothing, removal of outliers and trends | [Smooth an impulse](docs/filter.md), [Remove a piecewise trend](docs/detrend.md) | [docs.rs](https://docs.rs/dsplib-filter/latest/dsplib_filter/) |
+| [dsplib-multirate](../dsplib-multirate) | Resampling and decimation | [Plan a rate change](docs/resample.md) | [docs.rs](https://docs.rs/dsplib-multirate/latest/dsplib_multirate/) |
+| [dsplib-spectrum](../dsplib-spectrum) | Power spectra, coherence, band power, spectral peaks and models | [Read frequency bins](docs/spectrum.md) | [docs.rs](https://docs.rs/dsplib-spectrum/latest/dsplib_spectrum/) |
+| [dsplib-time-frequency](../dsplib-time-frequency) | Short-time Fourier, wavelet, multitaper and Hilbert transforms | [Measure amplitude](docs/time-frequency.md), [Keep the coarse signal](docs/dwt.md) | [docs.rs](https://docs.rs/dsplib-time-frequency/latest/dsplib_time_frequency/) |
+| [dsplib-decomposition](../dsplib-decomposition) | PCA, ICA, CCA, denoising source separation and NMF | [Compare channels](docs/decomposition.md) | [docs.rs](https://docs.rs/dsplib-decomposition/latest/dsplib_decomposition/) |
+| [dsplib-state-space](../dsplib-state-space) | Kalman filters and smoothers | [Update a state estimate](docs/state-space.md) | [docs.rs](https://docs.rs/dsplib-state-space/latest/dsplib_state_space/) |
+| [dsplib-graph-cluster](../dsplib-graph-cluster) | Leiden clustering, a block model and optional Infomap | [Find communities](docs/graph-cluster.md) | [docs.rs](https://docs.rs/dsplib-graph-cluster/latest/dsplib_graph_cluster/) |
+| [dsplib-stats](../dsplib-stats) | Robust statistics, covariance, correlation, regression and nonlinear least squares | [Select correlated pairs](docs/correlation.md) | [docs.rs](https://docs.rs/dsplib-stats/latest/dsplib_stats/) |
+| [dsplib-wavelets](../dsplib-wavelets) | Wavelets with properties | [Inspect a wavelet](docs/wavelets.md) | [docs.rs](https://docs.rs/dsplib-wavelets/latest/dsplib_wavelets/) |
+| [dsplib-tapers](../dsplib-tapers) | Windows and Slepian tapers | [Choose the window endpoints](docs/tapers.md) | [docs.rs](https://docs.rs/dsplib-tapers/latest/dsplib_tapers/) |
+| [dsplib-interpolate](../dsplib-interpolate) | Interpolation between samples | [Interpolate between samples](docs/interpolate.md) | [docs.rs](https://docs.rs/dsplib-interpolate/latest/dsplib_interpolate/) |
+| [dsplib-utils](../dsplib-utils) | Linear algebra, integration and random numbers | [Integrate a signal](docs/utils.md) | [docs.rs](https://docs.rs/dsplib-utils/latest/dsplib_utils/) |
+| [dsplib-core](../dsplib-core) | Sample layouts, windowed reads, worker and memory limits | [Read a channel window](docs/stream.md), [Limit parallel work](docs/execution.md) | [docs.rs](https://docs.rs/dsplib-core/latest/dsplib_core/) |
 
 ## Features
 

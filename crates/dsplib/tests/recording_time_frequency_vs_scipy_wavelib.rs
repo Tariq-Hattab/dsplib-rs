@@ -135,8 +135,18 @@ fn opencl_fp64_cwt_matches_reference_on_a_recording() {
     use dsplib::{OpenClCwtOptions, opencl_devices};
     let uuid = gpu::uuid("DSPLIB_OPENCL_UUID");
     let devices = opencl_devices(16, 16).unwrap();
+    // Log device capabilities and plan sizes without persistent device identifiers.
     for device in &devices {
-        println!("OPENCL_DEVICE {}", serde_json::to_string(device).unwrap());
+        println!(
+            "OPENCL_DEVICE {}",
+            serde_json::json!({
+                "platform_index": device.platform_index,
+                "device_index": device.device_index,
+                "name": device.name,
+                "global_bytes": device.global_bytes,
+                "max_allocation_bytes": device.max_allocation_bytes,
+            })
+        );
     }
     let device = devices
         .iter()
@@ -164,7 +174,17 @@ fn opencl_fp64_cwt_matches_reference_on_a_recording() {
         let construction = std::time::Instant::now();
         let mut gpu = plan.opencl_executor(&options).unwrap();
         let construction_us = construction.elapsed().as_micros();
-        println!("OPENCL_PLAN {}", serde_json::to_string(gpu.info()).unwrap());
+        let info = gpu.info();
+        println!(
+            "OPENCL_PLAN {}",
+            serde_json::json!({
+                "name": info.name,
+                "batch_scales": info.batch_scales,
+                "device_allocation_total_bytes": info.device_allocation_total_bytes,
+                "numeric_host_bytes": info.numeric_host_bytes,
+                "pipeline": info.pipeline,
+            })
+        );
         let (cpu_us, gpu_us) = compare_gpu_case(&plan, input.view(), case, &cancel, |sink| {
             gpu.transform_to(input.view(), sink, &cancel).unwrap()
         });
@@ -215,10 +235,8 @@ fn cuda_fp64_cwt_matches_reference_on_a_recording() {
     for ordinal in 0..count as usize {
         let device = CudaContext::new(ordinal).unwrap();
         let uuid = device.uuid().unwrap().bytes.map(|b| b as u8);
-        println!(
-            "CUDA_DEVICE ordinal={ordinal} name={} uuid={uuid:02x?}",
-            device.name().unwrap()
-        );
+        let name = device.name().unwrap();
+        println!("CUDA_DEVICE ordinal={ordinal} name={name}");
         if uuid == expected_uuid {
             selected = Some(ordinal);
         }
@@ -243,7 +261,19 @@ fn cuda_fp64_cwt_matches_reference_on_a_recording() {
         let construction = std::time::Instant::now();
         let mut gpu = plan.cuda_executor(&options).unwrap();
         let construction_us = construction.elapsed().as_micros();
-        println!("CUDA_PLAN {}", serde_json::to_string(gpu.info()).unwrap());
+        let info = gpu.info();
+        println!(
+            "CUDA_PLAN {}",
+            serde_json::json!({
+                "name": info.name,
+                "batch_scales": info.batch_scales,
+                "numeric_device_bytes": info.numeric_device_bytes,
+                "numeric_host_bytes": info.numeric_host_bytes,
+                "fft_workspace_bytes": info.fft_workspace_bytes,
+                "cufft_version": info.cufft_version,
+                "pipeline": info.pipeline,
+            })
+        );
         let (cpu_us, gpu_us) = compare_gpu_case(&plan, input.view(), case, &cancel, |sink| {
             gpu.transform_to(input.view(), sink, &cancel).unwrap()
         });
