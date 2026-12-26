@@ -18,10 +18,12 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+CHECKSUMS = "checksums.json"
+
 
 def validate_manifest(records):
-    """Reject ambiguous names before any worker creates a file."""
-    entries = {}
+    """Reserve the checksum file and reject ambiguous names before downloading."""
+    entries = {CHECKSUMS: (CHECKSUMS, False)}
     for record in records:
         name = record["path"]
         parts = name.split("/")
@@ -69,12 +71,17 @@ def main():
             output.write(data)
         return len(data)
 
-    records = json.loads(read("checksums.json"))
+    checksums = read(CHECKSUMS)
+    records = json.loads(checksums)
     validate_manifest(records)
     args.folder.mkdir(parents=True)
     with ThreadPoolExecutor(4) as pool:
         total = sum(pool.map(save, records))
-    print(f"Downloaded {len(records)} files, {total / 1e6:.0f} MB, to {args.folder}")
+    with (args.folder / CHECKSUMS).open("xb") as output:
+        total += output.write(checksums)
+    print(
+        f"Downloaded {len(records) + 1} files, {total / 1e6:.0f} MB, to {args.folder}"
+    )
 
 
 if __name__ == "__main__":

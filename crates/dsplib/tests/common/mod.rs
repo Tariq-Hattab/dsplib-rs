@@ -2,7 +2,7 @@
 // SPDX-FileContributor: Tariq Hattab
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-//! Windowed access to the EEG samples in `tests/data`.
+//! Windowed access to the EEG samples in a planar sample file.
 
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
@@ -64,11 +64,8 @@ impl SampleSource for F64File {
 }
 
 /// Opens the first 1000 samples of the 32 channels of `DA00100E.EDF`, in the units of the file.
-pub fn open_samples() -> Result<F64File, DspError> {
-    let file = File::open(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/tests/data/eeg_recording_samples.f64"
-    ))?;
+pub fn open_samples(path: impl AsRef<std::path::Path>) -> Result<F64File, DspError> {
+    let file = File::open(path)?;
     Ok(F64File {
         channels: CHANNELS,
         samples: SAMPLES,

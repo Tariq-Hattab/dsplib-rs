@@ -56,16 +56,17 @@ fn recording_scratch() -> tempfile::TempDir {
         .unwrap()
 }
 
-fn reference() -> Reference {
-    let reference: Reference = test_data::json("eeg_recording/reference.json");
-    // Opening the decoded samples checks them against the digest in the reference.
-    common::open_samples().expect("open the decoded samples");
-    assert!(!reference.cases.is_empty());
-    reference
+fn reference() -> &'static Reference {
+    static REFERENCE: std::sync::LazyLock<Reference> = std::sync::LazyLock::new(|| {
+        let reference: Reference = test_data::json("filter/iir/forward_backward/reference.json");
+        assert!(!reference.cases.is_empty());
+        reference
+    });
+    &REFERENCE
 }
 
 fn source() -> Box<dyn SampleSource + Send> {
-    Box::new(common::open_samples().expect("open the decoded samples"))
+    Box::new(test_data::open_samples().expect("open the decoded samples"))
 }
 
 fn options(directory: PathBuf, block_samples: usize) -> ExecutionOptions {
@@ -264,7 +265,7 @@ fn a_batch_keeps_the_segment_order_and_matches_single_segments() {
         max_segments: 5,
     };
     let open =
-        || common::open_samples().map(|source| Box::new(source) as Box<dyn SampleSource + Send>);
+        || test_data::open_samples().map(|source| Box::new(source) as Box<dyn SampleSource + Send>);
     let source = open().unwrap();
     let plan = BatchPlan::new(
         &*source,
@@ -363,7 +364,7 @@ fn memory_and_disk_batches_match_and_input_caps_are_enforced() {
         })
         .collect();
     let open =
-        || common::open_samples().map(|source| Box::new(source) as Box<dyn SampleSource + Send>);
+        || test_data::open_samples().map(|source| Box::new(source) as Box<dyn SampleSource + Send>);
     let batch_options = BatchOptions {
         worker_stack_bytes: 2 * 1024 * 1024,
         workers: 5,
@@ -536,7 +537,7 @@ fn the_lane_width_and_storage_do_not_change_a_batch() {
         })
         .collect();
     let open =
-        || common::open_samples().map(|source| Box::new(source) as Box<dyn SampleSource + Send>);
+        || test_data::open_samples().map(|source| Box::new(source) as Box<dyn SampleSource + Send>);
     let batch_options = BatchOptions {
         worker_stack_bytes: 2 * 1024 * 1024,
         workers: 3,
@@ -860,9 +861,9 @@ struct LongCase {
     expected_file: RawFile,
 }
 
-/// Reads a raw little-endian `f64` file beside the reference and checks its
-/// digest.
+/// Reads raw little-endian `f64` values and verifies the file digest.
 fn read_raw(directory: &std::path::Path, file: &RawFile) -> Vec<f64> {
+    assert_eq!(std::path::Path::new(&file.name).components().count(), 1);
     let bytes = std::fs::read(directory.join(&file.name)).expect("read a raw reference file");
     assert_eq!(
         format!("{:x}", Sha256::digest(&bytes)),
@@ -870,6 +871,7 @@ fn read_raw(directory: &std::path::Path, file: &RawFile) -> Vec<f64> {
         "{} differs from its digest in the reference",
         file.name
     );
+    assert_eq!(bytes.len() % 8, 0, "partial f64 in {}", file.name);
     bytes
         .as_chunks::<8>()
         .0
@@ -890,12 +892,26 @@ fn largest_difference(a: &[f64], b: &[f64]) -> f64 {
 /// `sosfiltfilt` on a long generated signal.
 #[test]
 fn long_signal_matches_reference_in_memory_and_in_blocks() {
-    let path = test_data::path("long_iir_filters/reference.json");
+    let path = test_data::path("filter/iir/long_signal/reference.json");
     let directory = path.parent().expect("the reference has a folder");
     let reference: LongReference =
         serde_json::from_slice(&std::fs::read(&path).expect("read the long reference"))
             .expect("parse the long reference");
-    let samples = read_raw(directory, &reference.samples_file);
+    let metadata: serde_json::Value = serde_json::from_slice(
+        &std::fs::read(test_data::path("signals/synthetic/metadata.json"))
+            .expect("read signal metadata"),
+    )
+    .expect("parse signal metadata");
+    assert_eq!(reference.samples_file.name, "samples.f64");
+    assert_eq!(
+        metadata["samples_file"]["sha256"],
+        reference.samples_file.sha256
+    );
+    let samples = read_raw(
+        &test_data::root().join("signals/synthetic"),
+        &reference.samples_file,
+    );
+    assert_eq!(samples.len(), reference.channels * reference.frames);
     assert!(reference.frames >= 1_000_000, "{}", reference.frames);
     let cancel = AtomicBool::new(false);
     let input = Planar::new(&samples, reference.channels).unwrap();

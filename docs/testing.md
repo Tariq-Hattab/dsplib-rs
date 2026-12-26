@@ -61,26 +61,30 @@ the first 16 channels.
 
 ## Test dataset
 
-The `recording_` tests compare dsplib's output on an EEG recording with
-FieldTrip, SciPy, MNE and wavelib. Supply the Hugging Face dataset name
-as `OWNER/NAME`, a new directory and a tag or commit.
+The `recording_` tests compare dsplib with FieldTrip, SciPy, NumPy, MNE and
+wavelib on an EEG recording and a synthetic signal. The
+[dsplib test data](https://huggingface.co/datasets/Tariq-Hattab/dsplib-test-data)
+keeps the inputs in `signals/` and groups the results by Rust module and
+test case, such as `filter/iir/forward_backward/` and `decomposition/pca/`.
 
 ```sh
-python scripts/download_test_data.py OWNER/NAME DIRECTORY --revision REVISION
+python scripts/download_test_data.py Tariq-Hattab/dsplib-test-data test-data --revision v0.1.0
 ```
 
-The downloader checks file names, sizes and SHA-256 digests against
-`checksums.json`. Set `DSPLIB_TEST_DATA` to the absolute path of the new
-directory before running the [test suite](#bundled-tests).
+The downloader creates `test-data/`, checks file names, sizes and SHA-256
+digests and saves `checksums.json`. Set `DSPLIB_TEST_DATA` to the absolute
+path of that directory before running the [test suite](#bundled-tests).
 
-In CI, set `DSPLIB_TEST_DATA_REPOSITORY` to the dataset name and
-`DSPLIB_TEST_DATA_REVISION` to a fixed tag or commit to cache the data.
-Without a revision, CI downloads `main` on every run. Without a repository,
-CI skips the recording tests.
+CI caches the data by repository and revision. Set `DSPLIB_TEST_DATA_REPOSITORY`
+to `Tariq-Hattab/dsplib-test-data` and `DSPLIB_TEST_DATA_REVISION` to a tag or
+commit. CI skips the recording tests if either variable is unset.
 
-To rebuild the dataset, use [verify.ps1](../scripts/verify.ps1). It requires
+To regenerate the signals and results, use [verify.ps1](../scripts/verify.ps1).
+It writes the generator output to `references/` and groups the test files
+under `dataset/` in the run directory. It requires
 clang, MATLAB with Signal Processing Toolbox, FieldTrip, wavelib and
-`DA00100E.EDF` from [mne-testing-data](https://github.com/mne-tools/mne-testing-data).
+the [Nihon Kohden recording](https://huggingface.co/datasets/Tariq-Hattab/neurophysiology-test-data/blob/main/nihon_kohden/common_case/DA00100E.EDF)
+from [mne-testing-data](https://github.com/mne-tools/mne-testing-data/blob/33ef2a6f6345a1adf8764f8f63725f0ed9e4bb92/NihonKohden/DA00100E.EDF).
 The script lists the source revisions. Use `-CheckInputsOnly` to verify
 inputs before generating the dataset.
 

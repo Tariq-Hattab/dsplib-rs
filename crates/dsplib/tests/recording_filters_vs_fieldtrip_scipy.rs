@@ -8,39 +8,36 @@
 
 use std::sync::atomic::AtomicBool;
 
+mod common;
 #[path = "common/test_data.rs"]
 mod test_data;
 
 use dsplib::filter::iir::design::{Band, BesselNorm, Family, IirDesign};
 use dsplib::{Detrend, Direction, FilterSpec, InitialConditions, Padding, Planar, iir_segment};
+use dsplib::{SampleWindow, read_window_aligned};
 use serde_json::Value;
-use sha2::{Digest, Sha256};
 
 const RATE: f64 = 500.0;
 const CHANNELS: usize = 3;
 const FRAMES: usize = 1000;
 
-/// The FieldTrip reference cases and the first three channels it filtered.
-fn reference() -> (serde_json::Map<String, Value>, Vec<f64>) {
-    let fieldtrip: Value = test_data::json("eeg_filters/reference.json");
-    let samples_path = test_data::path("eeg_recording/samples.f64");
-    let bytes = std::fs::read(samples_path).expect("read the decoded samples");
-    assert_eq!(
-        format!("{:x}", Sha256::digest(&bytes)),
-        fieldtrip["samples_sha256"]
-            .as_str()
-            .expect("samples digest"),
-        "the decoded samples differ from the ones FieldTrip filtered"
-    );
-    let samples: Vec<f64> = bytes
-        .as_chunks::<8>()
-        .0
-        .iter()
-        .take(CHANNELS * FRAMES)
-        .map(|&word| f64::from_le_bytes(word))
-        .collect();
-    let cases = fieldtrip["cases"].as_object().expect("cases").clone();
-    (cases, samples)
+/// The FieldTrip and SciPy design cases and the three channels they filtered.
+fn reference() -> &'static (Value, Vec<f64>) {
+    static REFERENCE: std::sync::LazyLock<(Value, Vec<f64>)> = std::sync::LazyLock::new(|| {
+        let document = test_data::json("filter/iir/design/reference.json");
+        let samples = read_window_aligned(
+            &mut test_data::open_samples().expect("open the decoded samples"),
+            &SampleWindow {
+                channels: (0..CHANNELS).collect(),
+                start_sample: 0,
+                sample_count: FRAMES,
+            },
+        )
+        .expect("read the first three channels")
+        .samples;
+        (document, samples)
+    });
+    &REFERENCE
 }
 
 fn numbers(cases: &serde_json::Map<String, Value>, name: &str) -> Vec<f64> {
@@ -124,7 +121,8 @@ fn filter(
 /// rounding of its transfer function, from which SciPy's cascade differs in the same way.
 #[test]
 fn butterworth_directions_match_reference() {
-    let (cases, samples) = reference();
+    let (document, samples) = reference();
+    let cases = document["cases"].as_object().expect("cases");
     let odd = |coefficients: usize| 3 * (coefficients - 1);
     let steady = InitialConditions::SteadyState;
     let runs = [
@@ -192,10 +190,10 @@ fn butterworth_directions_match_reference() {
     let mut report = Vec::new();
     for (name, sections, pad, direction, tolerance) in runs {
         let (b, a) = transfer_function(&sections);
-        let coefficients = relative(&b, &numbers(&cases, &format!("{name}_b")))
-            .max(relative(&a, &numbers(&cases, &format!("{name}_a"))));
-        let got = filter(&samples, sections, Padding::Odd, pad, steady, direction);
-        let error = relative(&got, &numbers(&cases, name));
+        let coefficients = relative(&b, &numbers(cases, &format!("{name}_b")))
+            .max(relative(&a, &numbers(cases, &format!("{name}_a"))));
+        let got = filter(samples, sections, Padding::Odd, pad, steady, direction);
+        let error = relative(&got, &numbers(cases, name));
         report.push((name, coefficients, error));
         assert!(
             coefficients < 1e-13,
@@ -211,7 +209,8 @@ fn butterworth_directions_match_reference() {
 /// function.
 #[test]
 fn gustafsson_matches_reference() {
-    let (cases, samples) = reference();
+    let (document, samples) = reference();
+    let cases = document["cases"].as_object().expect("cases");
     let designs = [
         ("highpass_5", Band::Highpass { cutoff_hz: 5.0 }, 8e-9),
         (
@@ -227,8 +226,8 @@ fn gustafsson_matches_reference() {
     for (name, band, tolerance) in designs {
         let sections = butterworth(band, 4);
         let (b, a) = transfer_function(&sections);
-        let coefficients = relative(&b, &numbers(&cases, &format!("gust_{name}_b")))
-            .max(relative(&a, &numbers(&cases, &format!("gust_{name}_a"))));
+        let coefficients = relative(&b, &numbers(cases, &format!("gust_{name}_b")))
+            .max(relative(&a, &numbers(cases, &format!("gust_{name}_a"))));
         assert!(
             coefficients < 1e-13,
             "{name}: the transfer function differs by {coefficients:e}"
@@ -236,14 +235,14 @@ fn gustafsson_matches_reference() {
         for (suffix, impulse_samples) in [("all", None), ("200", Some(200))] {
             let case = format!("gust_{name}_{suffix}");
             let got = filter(
-                &samples,
+                samples,
                 sections.clone(),
                 Padding::Odd,
                 0,
                 InitialConditions::Gustafsson { impulse_samples },
                 Direction::ForwardBackward,
             );
-            let error = relative(&got, &numbers(&cases, &case));
+            let error = relative(&got, &numbers(cases, &case));
             report.push((case.clone(), error));
             assert!(error < tolerance, "{case}: {error:e} >= {tolerance:e}");
         }
@@ -256,11 +255,10 @@ fn gustafsson_matches_reference() {
 ///
 /// The reference holds SciPy's sections and its `sosfiltfilt` output with odd padding.
 fn section_and_output_errors(design: &str) -> Vec<(String, f64, f64)> {
-    let (_, samples) = reference();
-    let designs = test_data::json::<Value>("eeg_filters/reference.json")["scipy_sos"]
+    let (document, samples) = reference();
+    let designs = document["scipy_sos"]
         .as_object()
-        .expect("the reference has SciPy sections")
-        .clone();
+        .expect("the reference has SciPy sections");
     let mut report = Vec::new();
     for (name, case) in designs
         .iter()
@@ -314,7 +312,7 @@ fn section_and_output_errors(design: &str) -> Vec<(String, f64, f64)> {
         let coefficients = relative(&got, &want);
         let pad = usize::try_from(case["padlen"].as_u64().expect("padlen")).expect("padlen fits");
         let filtered = filter(
-            &samples,
+            samples,
             sections,
             Padding::Odd,
             pad,

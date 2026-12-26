@@ -36,7 +36,12 @@ release for each updated crate. Tags include the crate name, as in
 The release workflow creates GitHub releases. Publishing to crates.io is a
 separate step. To check the first release of all crates, run
 `cargo publish --workspace --locked --dry-run` from the workspace root.
-Omit `--dry-run` to publish.
+
+For the first publication, start with `cargo publish --locked -p dsplib-core`.
+Publish each crate after its dependencies appear on crates.io and publish
+`dsplib` last. The [registry limits](https://crates.io/docs/rate-limits)
+allow five new crates at once, then one every ten minutes. If a publish
+stops, check which versions reached the registry before resuming.
 
 For later releases, select the crates that changed. For example, run
 `cargo publish --locked -p dsplib-filter` to publish just the filter crate.

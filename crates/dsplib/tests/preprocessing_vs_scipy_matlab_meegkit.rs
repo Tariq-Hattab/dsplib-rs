@@ -24,6 +24,11 @@ use faer::Mat;
 use serde::Deserialize;
 use std::{collections::BTreeMap, sync::atomic::AtomicBool};
 
+const BUNDLED_EEG: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/tests/data/eeg_recording_samples.f64"
+);
+
 #[derive(Deserialize)]
 struct Oracle {
     samples_sha256: String,
@@ -74,7 +79,7 @@ fn flags(values: &[bool]) -> Vec<f64> {
 fn preprocessing_matches_reference_on_a_recording() {
     let oracle = oracle();
     let block = read_window_aligned(
-        &mut common::open_samples().unwrap(),
+        &mut common::open_samples(BUNDLED_EEG).unwrap(),
         &SampleWindow {
             channels: (0..8).collect(),
             start_sample: 0,
@@ -430,7 +435,7 @@ fn preprocessing_matches_reference_on_a_recording() {
 fn moving_average_and_dss_match_reference() {
     let oracle = oracle();
     let block = read_window_aligned(
-        &mut common::open_samples().unwrap(),
+        &mut common::open_samples(BUNDLED_EEG).unwrap(),
         &SampleWindow {
             channels: (0..3).collect(),
             start_sample: 0,

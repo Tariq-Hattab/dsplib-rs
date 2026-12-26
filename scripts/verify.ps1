@@ -11,7 +11,7 @@ clang and Cargo with rustfmt and Clippy must be on the PATH. A wavelib checkout 
 .PARAMETER Python
 Python 3.11 or 3.12 with the packages in references/requirements.txt.
 .PARAMETER RunDirectory
-A new directory for the logs and the test dataset.
+A new directory for the logs, intermediate references and test dataset.
 .PARAMETER TargetDirectory
 The Cargo target directory.
 .PARAMETER WavelibSource
@@ -158,12 +158,11 @@ $runPath = (New-Item -ItemType Directory -Path $RunDirectory).FullName
 $env:OMP_NUM_THREADS = '1'
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:MKL_NUM_THREADS = '1'
-$dataPath = (New-Item -ItemType Directory -Path (Join-Path $runPath 'dataset')).FullName
-$env:DSPLIB_TEST_DATA = $dataPath
-$recordingDirectory = New-Item -ItemType Directory -Path (Join-Path $dataPath 'eeg_recording')
+$referencePath = (New-Item -ItemType Directory -Path (Join-Path $runPath 'references')).FullName
+$recordingDirectory = New-Item -ItemType Directory -Path (Join-Path $referencePath 'recording')
 $recordingReferencePath = Join-Path $recordingDirectory.FullName 'reference.json'
 $timeFrequencyDirectory = New-Item -ItemType Directory -Path (
-    Join-Path $dataPath 'eeg_time_frequency')
+    Join-Path $referencePath 'time_frequency')
 $features = @('--features', 'dsplib/infomap')
 if ($Arrow) {
     $arrowDirectory = New-Item -ItemType Directory -Path (Join-Path $runPath 'arrow')
@@ -201,7 +200,7 @@ Invoke-Check 'reference' $Python @(
 )
 Invoke-Check 'long-iir-reference' $Python @(
     (Join-Path $references 'make_reference_recording.py'),
-    '--long-output-dir', (Join-Path $dataPath 'long_iir_filters')
+    '--long-output-dir', (Join-Path $referencePath 'long_signal')
 )
 Invoke-Check 'time-frequency-reference' $Python @(
     (Join-Path $references 'make_reference_time_frequency.py'),
@@ -212,14 +211,14 @@ Invoke-Check 'signal-reference' $Python @(
     (Join-Path $references 'make_reference_transform.py'),
     '--recording', $Recording,
     '--baseline', $recordingReferencePath,
-    '--output-dir', (Join-Path $dataPath 'eeg_transforms'),
+    '--output-dir', (Join-Path $referencePath 'transforms'),
     '--fieldtrip', $FieldTripDirectory,
     '--matlab', $MatlabExecutable
 )
 Invoke-Check 'recorded-filter-reference' $Python @(
     (Join-Path $references 'make_reference_recorded_filter.py'),
     '--baseline', $recordingReferencePath,
-    '--output-dir', (Join-Path $dataPath 'eeg_filters'),
+    '--output-dir', (Join-Path $referencePath 'filters'),
     '--fieldtrip', $FieldTripDirectory,
     '--matlab', $MatlabExecutable
 )
@@ -255,6 +254,11 @@ Invoke-Check 'classical-coi-layout' $Python @(
     (Join-Path $runPath 'classical-coi-reference.stdout.log'),
     (Join-Path $timeFrequencyDirectory.FullName 'cone_of_influence.json')
 )
+$dataPath = Join-Path $runPath 'dataset'
+Invoke-Check 'dataset' $Python @(
+    '-B', (Join-Path $PSScriptRoot 'references/dataset.py'), $referencePath, $dataPath
+)
+$env:DSPLIB_TEST_DATA = $dataPath
 $cargoOptions = @(
     '--locked',
     '--workspace',

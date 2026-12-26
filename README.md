@@ -1,5 +1,9 @@
 # dsplib
 
+[![Rust 1.95+](https://img.shields.io/badge/Rust-1.95%2B-b7410e)](Cargo.toml)
+[![CI](https://github.com/Tariq-Hattab/dsplib-rs/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Tariq-Hattab/dsplib-rs/actions/workflows/validate.yml)
+[![License](https://img.shields.io/badge/license-AGPL--3.0--or--later%20AND%20GPL--3.0--or--later-blue)](#license)
+
 A Rust library containing digital signal processing (DSP) primitives.
 
 [Get started with dsplib](crates/dsplib/docs/getting-started.md)
