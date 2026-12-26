@@ -24,11 +24,24 @@ use serde::Deserialize;
 use std::sync::atomic::AtomicBool;
 
 #[derive(Deserialize)]
-struct Oracle {
-    samples_sha256: String,
+struct CwtReference {
     cwt: Vec<CwtCase>,
+}
+
+#[derive(Deserialize)]
+struct StftReference {
     stft: Vec<StftCase>,
 }
+
+fn cwt_cases() -> &'static [CwtCase] {
+    static CASES: std::sync::LazyLock<Vec<CwtCase>> = std::sync::LazyLock::new(|| {
+        let reference: CwtReference = test_data::json("time_frequency/cwt/reference.json");
+        assert_eq!(reference.cwt.len(), 90);
+        reference.cwt
+    });
+    &CASES
+}
+
 #[derive(Deserialize)]
 struct CwtCase {
     wavelet: WaveletFamily,
@@ -47,7 +60,7 @@ struct StftCase {
 }
 
 fn recorded_samples() -> PlanarBuf {
-    let mut source = common::open_samples().expect("open the decoded recording");
+    let mut source = test_data::open_samples().expect("open the decoded recording");
     let samples = read_window_aligned(
         &mut source,
         &SampleWindow {
@@ -145,23 +158,21 @@ fn opencl_fp64_cwt_matches_reference_on_a_recording() {
         },
     };
     let input = recorded_samples();
-    let oracle: Oracle = test_data::json("eeg_time_frequency/reference.json");
     let cancel = AtomicBool::new(false);
-    assert_eq!(oracle.cwt.len(), 90);
-    for (index, case) in oracle.cwt.into_iter().enumerate() {
+    for (index, case) in cwt_cases().iter().enumerate() {
         let plan = CwtPlan::new(1000, 3, &case.options, case.wavelet, &limits(), &cancel).unwrap();
         let construction = std::time::Instant::now();
         let mut gpu = plan.opencl_executor(&options).unwrap();
         let construction_us = construction.elapsed().as_micros();
         println!("OPENCL_PLAN {}", serde_json::to_string(gpu.info()).unwrap());
-        let (cpu_us, gpu_us) = compare_gpu_case(&plan, input.view(), &case, &cancel, |sink| {
+        let (cpu_us, gpu_us) = compare_gpu_case(&plan, input.view(), case, &cancel, |sink| {
             gpu.transform_to(input.view(), sink, &cancel).unwrap()
         });
         assert_eq!(gpu.statistics().response_upload_bytes, 0);
         assert_eq!(gpu.statistics().channel_batches, 1);
         assert_eq!(gpu.statistics().peak_in_flight_batches, 2);
         gpu.prepare_input(input.view(), &cancel).unwrap();
-        compare_gpu_case(&plan, input.view(), &case, &cancel, |sink| {
+        compare_gpu_case(&plan, input.view(), case, &cancel, |sink| {
             gpu.transform_prepared_to(sink, &cancel).unwrap()
         });
         assert_eq!(gpu.statistics().input_upload_bytes, 0);
@@ -179,7 +190,7 @@ fn opencl_fp64_cwt_matches_reference_on_a_recording() {
         windowed_options.pipeline.in_flight_batches = 2;
         windowed_options.pipeline.resident_response_scales = 2;
         let mut windowed = plan.opencl_executor(&windowed_options).unwrap();
-        compare_gpu_case(&plan, input.view(), &case, &cancel, |sink| {
+        compare_gpu_case(&plan, input.view(), case, &cancel, |sink| {
             windowed.transform_to(input.view(), sink, &cancel).unwrap()
         });
         assert_eq!(windowed.statistics().channel_batches, 2);
@@ -226,23 +237,21 @@ fn cuda_fp64_cwt_matches_reference_on_a_recording() {
         },
     };
     let input = recorded_samples();
-    let oracle: Oracle = test_data::json("eeg_time_frequency/reference.json");
     let cancel = AtomicBool::new(false);
-    assert_eq!(oracle.cwt.len(), 90);
-    for (index, case) in oracle.cwt.into_iter().enumerate() {
+    for (index, case) in cwt_cases().iter().enumerate() {
         let plan = CwtPlan::new(1000, 3, &case.options, case.wavelet, &limits(), &cancel).unwrap();
         let construction = std::time::Instant::now();
         let mut gpu = plan.cuda_executor(&options).unwrap();
         let construction_us = construction.elapsed().as_micros();
         println!("CUDA_PLAN {}", serde_json::to_string(gpu.info()).unwrap());
-        let (cpu_us, gpu_us) = compare_gpu_case(&plan, input.view(), &case, &cancel, |sink| {
+        let (cpu_us, gpu_us) = compare_gpu_case(&plan, input.view(), case, &cancel, |sink| {
             gpu.transform_to(input.view(), sink, &cancel).unwrap()
         });
         assert_eq!(gpu.statistics().response_upload_bytes, 0);
         assert_eq!(gpu.statistics().channel_batches, 1);
         assert_eq!(gpu.statistics().peak_in_flight_batches, 2);
         gpu.prepare_input(input.view(), &cancel).unwrap();
-        compare_gpu_case(&plan, input.view(), &case, &cancel, |sink| {
+        compare_gpu_case(&plan, input.view(), case, &cancel, |sink| {
             gpu.transform_prepared_to(sink, &cancel).unwrap()
         });
         assert_eq!(gpu.statistics().input_upload_bytes, 0);
@@ -263,7 +272,7 @@ fn cuda_fp64_cwt_matches_reference_on_a_recording() {
         windowed_options.pipeline.in_flight_batches = 2;
         windowed_options.pipeline.resident_response_scales = 2;
         let mut windowed = plan.cuda_executor(&windowed_options).unwrap();
-        compare_gpu_case(&plan, input.view(), &case, &cancel, |sink| {
+        compare_gpu_case(&plan, input.view(), case, &cancel, |sink| {
             windowed.transform_to(input.view(), sink, &cancel).unwrap()
         });
         assert_eq!(windowed.statistics().channel_batches, 2);
@@ -279,7 +288,6 @@ fn cuda_fp64_cwt_matches_reference_on_a_recording() {
 
 #[derive(Deserialize)]
 struct ClassicalOracle {
-    samples_sha256: String,
     cases: Vec<ClassicalCase>,
 }
 #[derive(Deserialize)]
@@ -293,12 +301,7 @@ struct ClassicalCase {
 #[test]
 fn classical_coi_matches_reference_on_a_recording() {
     let input = recorded_samples();
-    let oracle: ClassicalOracle = test_data::json("eeg_time_frequency/cone_of_influence.json");
-    let recording: serde_json::Value = test_data::json("eeg_recording/reference.json");
-    assert_eq!(
-        oracle.samples_sha256,
-        recording["samples_file"]["sha256"].as_str().unwrap()
-    );
+    let oracle: ClassicalOracle = test_data::json("time_frequency/cwt/cone_of_influence.json");
     assert_eq!(oracle.cases.len(), 14);
     let cancel = AtomicBool::new(false);
     for case in oracle.cases {
@@ -403,18 +406,8 @@ fn classical_coi_matches_reference_on_a_recording() {
 #[test]
 fn cwt_stft_and_welch_match_reference_on_a_recording() {
     let input = recorded_samples();
-    let oracle: Oracle = test_data::json("eeg_time_frequency/reference.json");
-    let recording_reference: serde_json::Value = test_data::json("eeg_recording/reference.json");
-    assert_eq!(
-        oracle.samples_sha256,
-        recording_reference["samples_file"]["sha256"]
-            .as_str()
-            .unwrap()
-    );
-    assert_eq!(oracle.cwt.len(), 90);
-    assert_eq!(oracle.stft.len(), 4);
     let cancel = AtomicBool::new(false);
-    for case in oracle.cwt {
+    for case in cwt_cases() {
         let plan = CwtPlan::new(1000, 3, &case.options, case.wavelet, &limits(), &cancel).unwrap();
         assert_eq!(plan.builtin_wavelet(), Some(case.wavelet));
         let actual = plan.transform(input.view(), &cancel).unwrap();
@@ -492,7 +485,7 @@ fn cwt_stft_and_welch_match_reference_on_a_recording() {
         );
         assert_eq!(actual.coefficients.len(), case.real.len());
         assert_eq!(case.real.len(), case.imag.len());
-        for ((value, re), im) in actual.coefficients.iter().zip(case.real).zip(case.imag) {
+        for ((value, &re), &im) in actual.coefficients.iter().zip(&case.real).zip(&case.imag) {
             close(value.re, re);
             close(value.im, im);
         }
@@ -502,6 +495,8 @@ fn cwt_stft_and_welch_match_reference_on_a_recording() {
             assert!(range.start <= range.end && range.end <= 1000);
         }
     }
+    let oracle: StftReference = test_data::json("time_frequency/stft/reference.json");
+    assert_eq!(oracle.stft.len(), 4);
     for case in oracle.stft {
         let plan = StftPlan::new(1000, 3, &case.options, &limits()).unwrap();
         let actual = plan.transform(input.view(), &cancel).unwrap();

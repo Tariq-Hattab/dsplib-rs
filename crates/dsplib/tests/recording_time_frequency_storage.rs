@@ -10,6 +10,8 @@ mod common;
 #[cfg(any(feature = "cuda", feature = "opencl"))]
 #[path = "common/gpu.rs"]
 mod gpu;
+#[path = "common/test_data.rs"]
+mod test_data;
 
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -31,7 +33,10 @@ fn scratch(name: &str, compression: ScratchCompression) -> ScratchOptions {
                 .expect("DSPLIB_ANALYSIS_SCRATCH must name a local scratch directory"),
         ),
         file_name: format!("{}-{name}.arrow", std::process::id()),
-        protected_roots: vec![PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data")],
+        protected_roots: vec![
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/data"),
+            test_data::root(),
+        ],
         tile_times: 127,
         max_disk_bytes: 64 * 1024 * 1024,
         max_buffer_bytes: 8 * 1024 * 1024,
@@ -63,7 +68,7 @@ fn cache() -> CoefficientCacheOptions {
 
 fn recorded_input() -> PlanarBuf {
     let samples = read_window_aligned(
-        &mut common::open_samples().unwrap(),
+        &mut test_data::open_samples().unwrap(),
         &SampleWindow {
             channels: (0..32).collect(),
             start_sample: 0,
@@ -336,7 +341,11 @@ fn lossless_and_streamed_arrow_storage_match_the_cwt() {
             worker_stack_bytes: 262_144,
         })
         .unwrap()
-        .transform_source_to(&mut common::open_samples().unwrap(), &mut resident, &cancel)
+        .transform_source_to(
+            &mut test_data::open_samples().unwrap(),
+            &mut resident,
+            &cancel,
+        )
         .unwrap();
         assert_eq!(resident.into_result().unwrap(), expected);
         let key = plan.cache_key(input.view()).unwrap();
@@ -356,11 +365,15 @@ fn lossless_and_streamed_arrow_storage_match_the_cwt() {
                     worker_stack_bytes: 262_144,
                 })
                 .unwrap()
-                .transform_source_to(&mut common::open_samples().unwrap(), &mut sink, &cancel)
+                .transform_source_to(&mut test_data::open_samples().unwrap(), &mut sink, &cancel)
                 .unwrap();
             } else {
                 plan.stream_executor()
-                    .transform_source_to(&mut common::open_samples().unwrap(), &mut sink, &cancel)
+                    .transform_source_to(
+                        &mut test_data::open_samples().unwrap(),
+                        &mut sink,
+                        &cancel,
+                    )
                     .unwrap();
             }
             let receipt = sink.receipt().unwrap();
@@ -465,7 +478,7 @@ fn arrow_storage_and_bounded_tiles_match_the_stft() {
                 .unwrap();
         plan.stream_executor(7)
             .unwrap()
-            .transform_source_to(&mut common::open_samples().unwrap(), &mut sink, &cancel)
+            .transform_source_to(&mut test_data::open_samples().unwrap(), &mut sink, &cancel)
             .unwrap();
         println!(
             "SCRATCH_RECEIPT {}",

@@ -20,19 +20,13 @@ use std::{collections::BTreeMap, sync::atomic::AtomicBool};
 
 #[derive(Deserialize)]
 struct Oracle {
-    samples_sha256: String,
     cases: BTreeMap<String, Vec<f64>>,
 }
 
 #[test]
 fn signal_transforms_match_reference_on_a_recording() {
-    let oracle: Oracle = test_data::json("eeg_transforms/reference.json");
-    // SHA-256 of the decoded samples of the test recording.
-    assert_eq!(
-        oracle.samples_sha256,
-        "0826df49c26ed25ec870d415c8adbc6bfee0bf14e959802514bbff34f556cc25"
-    );
-    let mut source = common::open_samples().unwrap();
+    let oracle: Oracle = test_data::json("utils/transform/reference.json");
+    let mut source = test_data::open_samples().unwrap();
     let block = read_window_aligned(
         &mut source,
         &SampleWindow {

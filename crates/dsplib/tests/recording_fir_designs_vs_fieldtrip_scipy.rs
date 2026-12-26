@@ -22,8 +22,6 @@ use dsplib::{
 use serde::Deserialize;
 
 const RATE: f64 = 500.0;
-/// The SHA-256 digest of the decoded samples that the references come from.
-const SAMPLES_SHA256: &str = "0826df49c26ed25ec870d415c8adbc6bfee0bf14e959802514bbff34f556cc25";
 
 #[derive(Deserialize)]
 struct LeastSquaresCase {
@@ -36,16 +34,15 @@ struct LeastSquaresCase {
 
 #[derive(Deserialize)]
 struct Oracle {
-    samples_sha256: String,
     cases: BTreeMap<String, serde_json::Value>,
     #[serde(default)]
     scipy_firls: BTreeMap<String, LeastSquaresCase>,
 }
 
-fn oracle() -> Oracle {
-    let parsed: Oracle = test_data::json("eeg_filters/reference.json");
-    assert_eq!(parsed.samples_sha256, SAMPLES_SHA256);
-    parsed
+fn oracle() -> &'static Oracle {
+    static FIR: std::sync::LazyLock<Oracle> =
+        std::sync::LazyLock::new(|| test_data::json("filter/fir/reference.json"));
+    &FIR
 }
 
 impl Oracle {
@@ -79,11 +76,10 @@ fn assert_close(actual: &[f64], expected: &[f64], tolerance: f64, name: &str) ->
     worst / scale
 }
 
-/// The first three channels of the recording that `scripts/verify.ps1` takes, 1000 samples
-/// each.
+/// The first three channels of the EEG recording, 1000 samples each.
 fn recording() -> Vec<f64> {
     read_window_aligned(
-        &mut common::open_samples().unwrap(),
+        &mut test_data::open_samples().unwrap(),
         &SampleWindow {
             channels: vec![0, 1, 2],
             start_sample: 0,
@@ -410,6 +406,7 @@ fn filtered_outputs_match_reference() {
         assert_close(filtered.samples(), &fieldtrip.values(name), 1e-12, name);
     }
 
+    let brickwall: Oracle = test_data::json("filter/brickwall/reference.json");
     for (name, band) in [
         ("brickwall_bp5_40", bandpass(5.0, 40.0)),
         ("brickwall_bs45_55", bandstop(45.0, 55.0)),
@@ -417,14 +414,14 @@ fn filtered_outputs_match_reference() {
         ("brickwall_hp5", highpass(5.0)),
     ] {
         let filtered = brickwall_filter(x, RATE, band).unwrap();
-        assert_close(filtered.samples(), &fieldtrip.values(name), 1e-12, name);
+        assert_close(filtered.samples(), &brickwall.values(name), 1e-12, name);
     }
     let odd: Vec<f64> = x.rows().flat_map(|row| row[..999].to_vec()).collect();
     let filtered =
         brickwall_filter(Planar::new(&odd, 3).unwrap(), RATE, bandpass(5.0, 40.0)).unwrap();
     assert_close(
         filtered.samples(),
-        &fieldtrip.values("brickwall_bp5_40_odd"),
+        &brickwall.values("brickwall_bp5_40_odd"),
         1e-12,
         "brickwall_bp5_40_odd",
     );

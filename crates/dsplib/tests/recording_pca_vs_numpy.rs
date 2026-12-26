@@ -48,11 +48,11 @@ fn sample_covariance(left: &[f64], right: &[f64]) -> f64 {
 
 #[test]
 fn pca_and_whitening_match_reference_on_a_recording() {
-    let reference: ReferenceIdentity = test_data::json("eeg_recording/reference.json");
+    let reference: ReferenceIdentity = test_data::json("decomposition/pca/reference.json");
 
     let channels = 3;
     let frames = 1_000;
-    let mut source = common::open_samples().expect("open the decoded samples");
+    let mut source = test_data::open_samples().expect("open the decoded samples");
     let block = read_window_aligned(
         &mut source,
         &SampleWindow {
