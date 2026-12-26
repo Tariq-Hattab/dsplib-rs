@@ -22,10 +22,11 @@ and the [release manifest](../.github/release-please-manifest.json).
 
 ## Release checks
 
-[CI](testing.md#checks) runs the [release workflow](../.github/workflows/release.yml)
-after the selected checks pass on the current tip of `main`. A version bump and
-changelog update run the metadata and text checks. Any code in the same change
-gets its usual tests.
+[CI](testing.md#checks) starts [Release Please](../.github/workflows/release.yml)
+on the current tip of `main`. If the merged files match a passing pull request
+run, CI goes straight to Release Please. Otherwise, it checks the push first.
+A version bump and changelog update run the metadata and text checks.
+Any code in the same change gets its usual tests.
 
 After the pull request merges, Release Please creates a Git tag and GitHub
 release for each updated crate. Tags include the crate name, as in
